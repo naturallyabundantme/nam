@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createFileRoute } from "@tanstack/react/router";
 import { ArrowDown, HeartHandshake, Leaf, Sparkles, Heart, Briefcase, Compass } from "lucide-react";
 
 import { AuditQuiz } from "@/components/audit/audit-quiz";
