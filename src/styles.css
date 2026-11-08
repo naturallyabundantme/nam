@@ -59,23 +59,23 @@
   --radius: 0.875rem;
 
   /* Cherry Blossom palette */
-  --blush: oklch(0.97 0.015 350);      /* #fef0f5 — background */
-  --blossom: oklch(0.835 0.06 355);    /* #f8c8d8 — soft pink */
-  --rose: oklch(0.725 0.11 355);        /* #e88aab — medium rose */
-  --petal: oklch(0.55 0.155 358);       /* #c45c7c — deep rose */
-  --cream: oklch(0.985 0.008 75);       /* warm white */
+  --blush: oklch(0.97 0.015 350); /* #fef0f5 — background */
+  --blossom: oklch(0.835 0.06 355); /* #f8c8d8 — soft pink */
+  --rose: oklch(0.725 0.11 355); /* #e88aab — medium rose */
+  --petal: oklch(0.55 0.155 358); /* #c45c7c — deep rose */
+  --cream: oklch(0.985 0.008 75); /* warm white */
 
   --background: oklch(0.975 0.016 350);
-  --foreground: oklch(0.30 0.045 358);
+  --foreground: oklch(0.3 0.045 358);
   --card: oklch(0.99 0.006 355);
-  --card-foreground: oklch(0.30 0.045 358);
+  --card-foreground: oklch(0.3 0.045 358);
   --popover: oklch(0.99 0.006 355);
-  --popover-foreground: oklch(0.30 0.045 358);
+  --popover-foreground: oklch(0.3 0.045 358);
 
   --primary: oklch(0.55 0.155 358);
   --primary-foreground: oklch(0.99 0.006 355);
   --secondary: oklch(0.835 0.06 355);
-  --secondary-foreground: oklch(0.40 0.05 358);
+  --secondary-foreground: oklch(0.4 0.05 358);
   --muted: oklch(0.93 0.028 353);
   --muted-foreground: oklch(0.52 0.045 355);
   --accent: oklch(0.725 0.11 355);
@@ -83,8 +83,8 @@
 
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.90 0.025 353);
-  --input: oklch(0.90 0.025 353);
+  --border: oklch(0.9 0.025 353);
+  --input: oklch(0.9 0.025 353);
   --ring: oklch(0.725 0.11 355);
 
   --chart-1: oklch(0.55 0.155 358);
@@ -94,7 +94,12 @@
   --chart-5: oklch(0.78 0.07 60);
 
   /* Decorative */
-  --gradient-hero: linear-gradient(160deg, oklch(0.975 0.018 350) 0%, oklch(0.92 0.04 352) 55%, oklch(0.82 0.075 355) 100%);
+  --gradient-hero: linear-gradient(
+    160deg,
+    oklch(0.975 0.018 350) 0%,
+    oklch(0.92 0.04 352) 55%,
+    oklch(0.82 0.075 355) 100%
+  );
   --gradient-petal: linear-gradient(135deg, oklch(0.72 0.11 355) 0%, oklch(0.55 0.155 358) 100%);
   --shadow-soft: 0 18px 48px -22px color-mix(in oklab, var(--petal) 55%, transparent);
   --shadow-glow: 0 0 60px -12px color-mix(in oklab, var(--rose) 60%, transparent);
@@ -113,7 +118,10 @@
     text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     font-weight: 600;
     letter-spacing: -0.01em;

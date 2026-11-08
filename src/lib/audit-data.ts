@@ -16,8 +16,7 @@ export const DOMAINS: Record<Domain, DomainMeta> = {
   self: {
     id: "self",
     label: "Your relationship with yourself",
-    blurb:
-      "The inner voice, self-trust, and the way you talk to yourself when no one's listening.",
+    blurb: "The inner voice, self-trust, and the way you talk to yourself when no one's listening.",
     pathways: [
       { title: "Mindset", desc: "Rewrite the running story you tell yourself." },
       { title: "Self Mastery", desc: "Build the daily rituals that change you." },
@@ -28,8 +27,7 @@ export const DOMAINS: Record<Domain, DomainMeta> = {
   intimate: {
     id: "intimate",
     label: "Intimate & close relationships",
-    blurb:
-      "Romance, deep friendships, and the patterns that show up when you let someone close.",
+    blurb: "Romance, deep friendships, and the patterns that show up when you let someone close.",
     pathways: [
       { title: "Finding Love", desc: "Becoming the person your person is looking for." },
       { title: "Connection & Communication", desc: "Say the hard thing, kindly." },
@@ -39,8 +37,7 @@ export const DOMAINS: Record<Domain, DomainMeta> = {
   professional: {
     id: "professional",
     label: "Work & professional relationships",
-    blurb:
-      "The way you show up with colleagues, clients, and authority — and where it costs you.",
+    blurb: "The way you show up with colleagues, clients, and authority — and where it costs you.",
     pathways: [
       { title: "Confident Communication", desc: "Be heard without overexplaining." },
       { title: "Boundaries at Work", desc: "Protect your time, energy, and worth." },
@@ -123,7 +120,13 @@ export const QUESTIONS: AuditQuestion[] = [
     id: "frequency",
     prompt: "How often does this weigh on you?",
     options: [
-      { id: "constant", label: "Constantly — it's always in the background", pain: 10, guided: 0, diy: 0 },
+      {
+        id: "constant",
+        label: "Constantly — it's always in the background",
+        pain: 10,
+        guided: 0,
+        diy: 0,
+      },
       { id: "most", label: "Most days", pain: 7, guided: 0, diy: 0 },
       { id: "weekly", label: "A few times a week", pain: 4, guided: 0, diy: 0 },
       { id: "rare", label: "Rarely — but when it hits, it hits", pain: 5, guided: 0, diy: 0 },
@@ -133,7 +136,13 @@ export const QUESTIONS: AuditQuestion[] = [
     id: "holding",
     prompt: "How much is this holding you back from the life you want?",
     options: [
-      { id: "a-lot", label: "A lot — it's in the way of nearly everything", pain: 10, guided: 1, diy: 0 },
+      {
+        id: "a-lot",
+        label: "A lot — it's in the way of nearly everything",
+        pain: 10,
+        guided: 1,
+        diy: 0,
+      },
       { id: "some", label: "Quite a bit, in specific moments", pain: 7, guided: 1, diy: 0 },
       { id: "little", label: "A little — I mostly cope", pain: 4, guided: 0, diy: 1 },
       { id: "barely", label: "Barely — more of a nagging feeling", pain: 2, guided: 0, diy: 2 },
@@ -154,8 +163,20 @@ export const QUESTIONS: AuditQuestion[] = [
     prompt: "What have you already tried?",
     options: [
       { id: "nothing-stuck", label: "A lot — and nothing has stuck", pain: 9, guided: 2, diy: 0 },
-      { id: "helped-little", label: "Some things; they helped a little", pain: 6, guided: 1, diy: 1 },
-      { id: "avoided", label: "Not much — I've avoided dealing with it", pain: 6, guided: 0, diy: 1 },
+      {
+        id: "helped-little",
+        label: "Some things; they helped a little",
+        pain: 6,
+        guided: 1,
+        diy: 1,
+      },
+      {
+        id: "avoided",
+        label: "Not much — I've avoided dealing with it",
+        pain: 6,
+        guided: 0,
+        diy: 1,
+      },
       { id: "not-much", label: "Nothing yet", pain: 4, guided: 0, diy: 2 },
     ],
   },
@@ -171,7 +192,13 @@ export const QUESTIONS: AuditQuestion[] = [
         guided: 4,
         diy: 0,
       },
-      { id: "diy", label: "I want to work through it myself, at my own pace", pain: 0, guided: 0, diy: 4 },
+      {
+        id: "diy",
+        label: "I want to work through it myself, at my own pace",
+        pain: 0,
+        guided: 0,
+        diy: 4,
+      },
       {
         id: "still-figuring",
         label: "I'm still figuring out if it's a real problem",
@@ -179,7 +206,13 @@ export const QUESTIONS: AuditQuestion[] = [
         guided: 0,
         diy: 2,
       },
-      { id: "understand-first", label: "I just want to understand it better first", pain: 0, guided: 0, diy: 3 },
+      {
+        id: "understand-first",
+        label: "I just want to understand it better first",
+        pain: 0,
+        guided: 0,
+        diy: 3,
+      },
     ],
   },
   {
@@ -187,7 +220,14 @@ export const QUESTIONS: AuditQuestion[] = [
     prompt: "If this were resolved, what would it give you most?",
     options: [
       { id: "peace", label: "Peace — a quieter mind", pain: 0, guided: 0, diy: 0, domain: "self" },
-      { id: "love", label: "A real, loving relationship", pain: 0, guided: 0, diy: 0, domain: "intimate" },
+      {
+        id: "love",
+        label: "A real, loving relationship",
+        pain: 0,
+        guided: 0,
+        diy: 0,
+        domain: "intimate",
+      },
       {
         id: "freedom",
         label: "Freedom — career momentum without the drag",
@@ -274,8 +314,7 @@ export function scoreAudit(answers: Answers): AuditResult {
   const openToGuided = guided >= 3;
   const realPain = painScore >= 55;
 
-  const route: OfferRoute =
-    strongDiy || !realPain || !openToGuided ? "portal" : "clarity";
+  const route: OfferRoute = strongDiy || !realPain || !openToGuided ? "portal" : "clarity";
 
   const meta = DOMAINS[domain];
 
