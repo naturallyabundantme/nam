@@ -98,7 +98,7 @@ function Hero() {
               <ArrowDown className="h-4 w-4" />
             </a>
             <a
-              href="#offers"
+              href="#how-it-works"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/70 px-7 py-3.5 text-base font-medium text-foreground backdrop-blur transition-colors hover:bg-blossom/40"
             >
               See how it works
@@ -145,7 +145,7 @@ function HowItWorks() {
     },
   ];
   return (
-    <section className="border-y border-border/60 bg-blush/30">
+    <section id="how-it-works" className="scroll-mt-20 border-y border-border/60 bg-blush/30">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="max-w-2xl">
           <p className="text-sm font-medium uppercase tracking-wide text-primary">How it works</p>
