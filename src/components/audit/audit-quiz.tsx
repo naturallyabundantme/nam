@@ -4,12 +4,14 @@ import {
   ArrowLeft,
   ArrowRight,
   Briefcase,
+  Copy,
   Heart,
   HeartHandshake,
   Leaf,
   RefreshCw,
   Sparkles,
 } from "lucide-react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -31,14 +33,32 @@ const DOMAIN_ICON: Record<Domain, React.ComponentType<{ className?: string }>> =
 const PORTAL_INVITE_URL =
   "https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6af10d7d38e4bb73e05ae04d";
 
-function openGrowthPortal() {
+function buildPortalUrl() {
   const params = new URLSearchParams({
     utm_source: "relationship-audit",
     utm_medium: "quiz",
     utm_campaign: "naturally-abundant-me",
     utm_content: "free-portal-access",
   });
-  window.location.href = `${PORTAL_INVITE_URL}&${params.toString()}`;
+  return `${PORTAL_INVITE_URL}&${params.toString()}`;
+}
+
+function openGrowthPortal() {
+  window.location.href = buildPortalUrl();
+}
+
+async function copyPortalLink() {
+  const url = buildPortalUrl();
+  try {
+    await navigator.clipboard.writeText(url);
+    toast.success("Invite link copied!", {
+      description: "Paste it in a new tab to enter the Growth Portal.",
+    });
+  } catch {
+    toast.error("Couldn't copy automatically", {
+      description: "Open the link below and bookmark it.",
+    });
+  }
 }
 
 export function AuditQuiz() {
@@ -264,6 +284,14 @@ function ResultView({ result, onRestart }: { result: AuditResult; onRestart: () 
                     >
                       Prefer to go solo? Explore the Growth Portal
                     </Button>
+                    <button
+                      type="button"
+                      onClick={copyPortalLink}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      <Copy className="h-3 w-3" />
+                      Copy direct-join link
+                    </button>
                   </>
                 ) : (
                   <>
@@ -279,6 +307,14 @@ function ResultView({ result, onRestart }: { result: AuditResult; onRestart: () 
                     >
                       Want guided help? Book a clarity session
                     </Button>
+                    <button
+                      type="button"
+                      onClick={copyPortalLink}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      <Copy className="h-3 w-3" />
+                      Copy direct-join link
+                    </button>
                   </>
                 )}
               </div>
