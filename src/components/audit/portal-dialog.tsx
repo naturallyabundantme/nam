@@ -43,14 +43,21 @@ export function PortalDialog({ result, onClose }: { result: AuditResult; onClose
       setDone(true);
       toast.success("Your portal invite is on the way!");
 
-      // Redirect to the portal community invite with name + email prefilled
-      // so the user doesn't have to re-enter them at the portal signup form.
+      // Append common variations of prefill query parameters so that whatever
+      // field naming convention the client portal signup page reads (e.g.
+      // firstName, first_name, name, email), the values are present.
       const params = new URLSearchParams({
+        invite: "6af10d7d38e4bb73e05ae04d",
         firstName: first,
+        first_name: first,
         lastName: last,
+        last_name: last,
+        name: name.trim() || first,
+        fullName: name.trim() || first,
+        full_name: name.trim() || first,
         email,
       });
-      window.location.href = `${PORTAL_INVITE_URL}&${params.toString()}`;
+      window.location.href = `https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?${params.toString()}`;
     } catch {
       toast.error("Something went wrong. Try again?");
     } finally {
