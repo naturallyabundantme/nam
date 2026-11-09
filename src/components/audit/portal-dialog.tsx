@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Loader2, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, Loader2, Mail, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
@@ -41,7 +41,7 @@ export function PortalDialog({ result, onClose }: { result: AuditResult; onClose
         painLevel: result.painScore,
       });
       setDone(true);
-      toast.success("Your portal invite is on the way!");
+      toast.success("Opening your Growth Portal now!");
 
       // Append common variations of prefill query parameters so that whatever
       // field naming convention the client portal signup page reads (e.g.
@@ -117,12 +117,12 @@ export function PortalDialog({ result, onClose }: { result: AuditResult; onClose
           {submitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              Sending your invite…
+              Opening your portal…
             </>
           ) : (
             <>
-              <Mail className="h-4 w-4" />
-              Send my portal invite
+              <ArrowRight className="h-4 w-4" />
+              Access the Growth Portal
             </>
           )}
         </Button>
