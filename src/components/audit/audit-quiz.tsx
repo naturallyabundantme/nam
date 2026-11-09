@@ -16,7 +16,6 @@ import { Progress } from "@/components/ui/progress";
 import { QUESTIONS, DOMAINS, scoreAudit, type AuditResult, type Domain } from "@/lib/audit-data";
 import { cn } from "@/lib/utils";
 import { BookingDialog } from "./booking-dialog";
-import { PortalDialog } from "./portal-dialog";
 
 type Phase = "quiz" | "result";
 
@@ -25,6 +24,22 @@ const DOMAIN_ICON: Record<Domain, React.ComponentType<{ className?: string }>> =
   intimate: Heart,
   professional: Briefcase,
 };
+
+// Growth Portal community invite. We redirect straight here with UTM tracking
+// params appended so the portal/CRM attributes the visit to this audit/site —
+// no intermediate form, so people don't have to enter their details twice.
+const PORTAL_INVITE_URL =
+  "https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6af10d7d38e4bb73e05ae04d";
+
+function openGrowthPortal() {
+  const params = new URLSearchParams({
+    utm_source: "relationship-audit",
+    utm_medium: "quiz",
+    utm_campaign: "naturally-abundant-me",
+    utm_content: "free-portal-access",
+  });
+  window.location.href = `${PORTAL_INVITE_URL}&${params.toString()}`;
+}
 
 export function AuditQuiz() {
   const [phase, setPhase] = useState<Phase>("quiz");
@@ -166,7 +181,6 @@ function ResultView({ result, onRestart }: { result: AuditResult; onRestart: () 
   const isClarity = result.route === "clarity";
 
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [portalOpen, setPortalOpen] = useState(false);
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -246,14 +260,14 @@ function ResultView({ result, onRestart }: { result: AuditResult; onRestart: () 
                       variant="link"
                       size="sm"
                       className="text-muted-foreground"
-                      onClick={() => setPortalOpen(true)}
+                      onClick={openGrowthPortal}
                     >
                       Prefer to go solo? Explore the Growth Portal
                     </Button>
                   </>
                 ) : (
                   <>
-                    <Button size="lg" onClick={() => setPortalOpen(true)}>
+                    <Button size="lg" onClick={openGrowthPortal}>
                       <Sparkles className="h-4 w-4" />
                       Get free portal access
                     </Button>
@@ -281,7 +295,6 @@ function ResultView({ result, onRestart }: { result: AuditResult; onRestart: () 
       </div>
 
       {bookingOpen ? <BookingDialog result={result} onClose={() => setBookingOpen(false)} /> : null}
-      {portalOpen ? <PortalDialog result={result} onClose={() => setPortalOpen(false)} /> : null}
     </div>
   );
 }
