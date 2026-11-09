@@ -5,25 +5,63 @@ import { Loader2, X } from "lucide-react";
 import { DOMAINS, type AuditResult } from "@/lib/audit-data";
 import { cn } from "@/lib/utils";
 
-// Clarity-session booking widget (your managed calendar). The embed iframe +
-// companion form_embed.js script handle the full booking flow end to end —
-// calendar, time selection, contact details, and confirmations — so we just
-// host it inside the modal shell.
+// Clarity-session booking widget (your managed calendar). The embed iframe
+// loads the hosted widget; the child-side resizer (iframeResizer.contentWindow)
+// ships inside that page. The parent-side helper — `window.iFrameResize`,
+// exposed by form_embed.js — is what auto-sizes the iframe to its content.
+// form_embed.js does NOT auto-bind standalone iframes, so we inject it once
+// and explicitly bind it to our iframe's id after it mounts.
 const BOOKING_WIDGET_URL = "https://link.growthmonster.app/widget/booking/6xCDLpgK5AR7LgwTh5Hw";
 const FORM_EMBED_SCRIPT = "https://link.growthmonster.app/js/form_embed.js";
+const IFRAME_ID = "958bkq4BcBw4urdQte97_1794183879859";
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type IframeResizer = (options: Record<string, unknown>, target: string) => void;
 
 export function BookingDialog({ result, onClose }: { result: AuditResult; onClose: () => void }) {
   const [loaded, setLoaded] = useState(false);
 
-  // Inject the GHL form-embed helper once; it auto-sizes the iframe to its
-  // content so the hosted booking widget never gets cut off.
+  // Inject the parent-side resizer helper once. It exposes window.iFrameResize,
+  // which we bind to our iframe so the hosted booking widget auto-sizes.
   useEffect(() => {
-    if (document.querySelector(`script[src="${FORM_EMBED_SCRIPT}"]`)) return;
-    const script = document.createElement("script");
-    script.src = FORM_EMBED_SCRIPT;
-    script.type = "text/javascript";
-    script.async = true;
-    document.body.appendChild(script);
+    if (!document.querySelector(`script[src="${FORM_EMBED_SCRIPT}"]`)) {
+      const script = document.createElement("script");
+      script.src = FORM_EMBED_SCRIPT;
+      script.type = "text/javascript";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+
+    // Wait until the helper is defined, then bind it to our iframe. Polls
+    // briefly because the script loads async.
+    let cancelled = false;
+    let tries = 0;
+    const bind = () => {
+      if (cancelled) return;
+      const resizer = (window as any).iFrameResize as IframeResizer | undefined;
+      const el = document.getElementById(IFRAME_ID);
+      if (resizer && el) {
+        try {
+          resizer({ log: false, checkOrigin: false, direction: "bottom" }, `#${IFRAME_ID}`);
+        } catch {
+          /* ignore — fallback height still shows the calendar */
+        }
+        return;
+      }
+      if (++tries < 60) setTimeout(bind, 100);
+    };
+    bind();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Safety net: even if onLoad never fires (cross-origin edge cases), never
+  // leave the loading veil covering a rendered calendar.
+  useEffect(() => {
+    const t = setTimeout(() => setLoaded(true), 4000);
+    return () => clearTimeout(t);
   }, []);
 
   return (
@@ -37,7 +75,7 @@ export function BookingDialog({ result, onClose }: { result: AuditResult; onClos
       </p>
       <div className="relative overflow-hidden rounded-2xl border border-border bg-background">
         {!loaded ? (
-          <div className="absolute inset-0 z-10 flex items-center justify-center gap-2 bg-background/80 text-sm text-muted-foreground backdrop-blur-sm">
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center gap-2 bg-background/80 text-sm text-muted-foreground backdrop-blur-sm">
             <Loader2 className="h-4 w-4 animate-spin" />
             Loading your calendar…
           </div>
@@ -45,11 +83,11 @@ export function BookingDialog({ result, onClose }: { result: AuditResult; onClos
         <iframe
           src={BOOKING_WIDGET_URL}
           allow="payment"
-          scrolling="no"
+          scrolling="auto"
           onLoad={() => setLoaded(true)}
-          id="958bkq4BcBw4urdQte97_1794183879859"
+          id={IFRAME_ID}
           className="block w-full"
-          style={{ width: "100%", border: "none", overflow: "hidden", minHeight: 680 }}
+          style={{ width: "100%", border: "none", overflow: "auto", minHeight: 760 }}
           title="Book your free clarity session"
         />
       </div>
