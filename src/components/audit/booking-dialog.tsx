@@ -1,255 +1,58 @@
 import * as React from "react";
-import { useState } from "react";
-import { Calendar, Check, HeartHandshake, Loader2, X } from "lucide-react";
-import { toast } from "sonner";
+import { useEffect, useState } from "react";
+import { Loader2, X } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { DOMAINS, type AuditResult, type Domain } from "@/lib/audit-data";
-import { CALENDAR_ID, LOCATION_ID, fetchFreeSlots, submitBooking } from "@/lib/booking";
+import { DOMAINS, type AuditResult } from "@/lib/audit-data";
 import { cn } from "@/lib/utils";
 
-const DOMAIN_LABEL: Record<Domain, string> = {
-  self: "Self",
-  intimate: "Intimate & Friends",
-  professional: "Professional",
-};
+// Clarity-session booking widget (your managed calendar). The embed iframe +
+// companion form_embed.js script handle the full booking flow end to end —
+// calendar, time selection, contact details, and confirmations — so we just
+// host it inside the modal shell.
+const BOOKING_WIDGET_URL = "https://link.growthmonster.app/widget/booking/6xCDLpgK5AR7LgwTh5Hw";
+const FORM_EMBED_SCRIPT = "https://link.growthmonster.app/js/form_embed.js";
 
 export function BookingDialog({ result, onClose }: { result: AuditResult; onClose: () => void }) {
-  const [slotsByDate, setSlotsByDate] = useState<Record<string, string[]>>({});
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [selectedDate, setSelectedDate] = useState<string | null>(null);
-  const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
 
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [notes, setNotes] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const [done, setDone] = useState(false);
-
-  React.useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setError(null);
-    fetchFreeSlots(14)
-      .then((data) => {
-        if (!active) return;
-        const parsed: Record<string, string[]> = {};
-        for (const [dateKey, value] of Object.entries(data)) {
-          const slots = (value as { slots?: string[] })?.slots ?? [];
-          if (slots.length) parsed[dateKey] = slots;
-        }
-        setSlotsByDate(parsed);
-        const firstDate = Object.keys(parsed).sort()[0];
-        if (firstDate) setSelectedDate(firstDate);
-      })
-      .catch(() => {
-        if (active) setError("Couldn't load available times right now.");
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
+  // Inject the GHL form-embed helper once; it auto-sizes the iframe to its
+  // content so the hosted booking widget never gets cut off.
+  useEffect(() => {
+    if (document.querySelector(`script[src="${FORM_EMBED_SCRIPT}"]`)) return;
+    const script = document.createElement("script");
+    script.src = FORM_EMBED_SCRIPT;
+    script.type = "text/javascript";
+    script.async = true;
+    document.body.appendChild(script);
   }, []);
-
-  const dates = Object.keys(slotsByDate).sort();
-  const timesForSelected = selectedDate ? (slotsByDate[selectedDate] ?? []) : [];
-
-  function formatSlotLabel(iso: string): string {
-    try {
-      return new Date(iso).toLocaleTimeString(undefined, {
-        hour: "numeric",
-        minute: "2-digit",
-      });
-    } catch {
-      return iso;
-    }
-  }
-
-  function formatDateLabel(dateKey: string): string {
-    try {
-      return new Date(dateKey + "T12:00:00").toLocaleDateString(undefined, {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-      });
-    } catch {
-      return dateKey;
-    }
-  }
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!name || !email || !phone) {
-      toast.error("Please add your name, email, and phone.");
-      return;
-    }
-    if (!selectedSlot) {
-      toast.error("Please pick a time.");
-      return;
-    }
-    setSubmitting(true);
-    const parts = name.trim().split(/\s+/);
-    const firstName = parts[0] ?? name.trim();
-    const lastName = parts.slice(1).join(" ") || firstName;
-    try {
-      await submitBooking({
-        locationId: LOCATION_ID,
-        calendarId: CALENDAR_ID,
-        firstName,
-        lastName,
-        email,
-        phone,
-        selectedSlot,
-        notes,
-        customFields: [
-          { id: "86AA6kQflYVz9WqE95Gh", field_value: DOMAIN_LABEL[result.domain] },
-          { id: "Fq9UGbeTuz5kQ8WckQ7d", field_value: String(result.painScore) },
-        ],
-      });
-      setDone(true);
-      toast.success("Your clarity session is booked. Check your inbox!");
-    } catch {
-      toast.error("Something went wrong booking your session. Try again?");
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
-  if (done) {
-    return (
-      <DialogShell title="You're booked" onClose={onClose}>
-        <div className="flex flex-col items-center gap-3 py-4 text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-blossom/50 text-primary">
-            <Check className="h-7 w-7" />
-          </span>
-          <p className="text-foreground">
-            We've sent a confirmation to <span className="font-semibold">{email}</span>. Your
-            clarity session is on the calendar.
-          </p>
-          <Button className="mt-2" onClick={onClose}>
-            Done
-          </Button>
-        </div>
-      </DialogShell>
-    );
-  }
 
   return (
     <DialogShell title="Book your free clarity session" onClose={onClose}>
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <p className="text-sm text-muted-foreground">
-          A 30-minute, no-pressure call. We'll look at where{" "}
-          <span className="font-medium text-foreground">
-            {DOMAINS[result.domain].label.toLowerCase()}
-          </span>{" "}
-          is holding you back and what your next step actually is.
-        </p>
-
-        <div className="rounded-2xl border border-border bg-blush/40 p-4">
-          <div className="mb-3 flex items-center gap-2 text-sm font-medium text-foreground">
-            <Calendar className="h-4 w-4 text-primary" />
-            Pick a time
+      <p className="mb-4 text-sm text-muted-foreground">
+        We'll focus on{" "}
+        <span className="font-medium text-foreground">
+          {DOMAINS[result.domain].label.toLowerCase()}
+        </span>{" "}
+        — pick a time that works for you.
+      </p>
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-background">
+        {!loaded ? (
+          <div className="absolute inset-0 z-10 flex items-center justify-center gap-2 bg-background/80 text-sm text-muted-foreground backdrop-blur-sm">
+            <Loader2 className="h-4 w-4 animate-spin" />
+            Loading your calendar…
           </div>
-          {loading ? (
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Loading available times…
-            </div>
-          ) : error ? (
-            <p className="text-sm text-destructive">{error}</p>
-          ) : dates.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              No open sessions in the next two weeks — email us and we'll find a time.
-            </p>
-          ) : (
-            <div className="space-y-4">
-              <div className="flex flex-wrap gap-2">
-                {dates.map((d) => (
-                  <Chip
-                    key={d}
-                    active={selectedDate === d}
-                    onClick={() => {
-                      setSelectedDate(d);
-                      setSelectedSlot(null);
-                    }}
-                  >
-                    {formatDateLabel(d)}
-                  </Chip>
-                ))}
-              </div>
-              {selectedDate ? (
-                <div className="flex flex-wrap gap-2">
-                  {timesForSelected.map((iso) => (
-                    <Chip
-                      key={iso}
-                      active={selectedSlot === iso}
-                      onClick={() => setSelectedSlot(iso)}
-                    >
-                      {formatSlotLabel(iso)}
-                    </Chip>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          )}
-        </div>
-
-        <Field label="Your name">
-          <input
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="First and last name"
-            className={inputClass}
-          />
-        </Field>
-        <Field label="Email">
-          <input
-            required
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@email.com"
-            className={inputClass}
-          />
-        </Field>
-        <Field label="Phone">
-          <input
-            required
-            type="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="(555) 123-4567"
-            className={inputClass}
-          />
-        </Field>
-        <Field label="Anything you want me to know? (optional)">
-          <textarea
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            rows={3}
-            placeholder="What's felt heaviest lately?"
-            className={cn(inputClass, "resize-none")}
-          />
-        </Field>
-        <Button type="submit" size="lg" disabled={submitting || !selectedSlot} className="w-full">
-          {submitting ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Booking…
-            </>
-          ) : (
-            <>
-              <HeartHandshake className="h-4 w-4" />
-              Confirm my session
-            </>
-          )}
-        </Button>
-      </form>
+        ) : null}
+        <iframe
+          src={BOOKING_WIDGET_URL}
+          allow="payment"
+          scrolling="no"
+          onLoad={() => setLoaded(true)}
+          id="958bkq4BcBw4urdQte97_1794183879859"
+          className="block w-full"
+          style={{ width: "100%", border: "none", overflow: "hidden", minHeight: 680 }}
+          title="Book your free clarity session"
+        />
+      </div>
     </DialogShell>
   );
 }
