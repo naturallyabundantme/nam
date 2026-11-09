@@ -7,6 +7,12 @@ import { DOMAINS, type AuditResult, type Domain } from "@/lib/audit-data";
 import { submitPortalSignup } from "@/lib/portal-tracking";
 import { DialogShell, Field, inputClass } from "./booking-dialog";
 
+// Portal community invite link. After the audit-taker submits their name +
+// email, we redirect here with those values prefilled as query params so they
+// don't have to re-enter them at the portal signup form.
+const PORTAL_INVITE_URL =
+  "https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6af10d7d38e4bb73e05ae04d";
+
 const DOMAIN_LABEL: Record<Domain, string> = {
   self: "Self",
   intimate: "Intimate & Friends",
@@ -24,16 +30,27 @@ export function PortalDialog({ result, onClose }: { result: AuditResult; onClose
     if (!email) return;
     setSubmitting(true);
     const [firstName, ...rest] = name.trim().split(/\s+/);
+    const first = firstName || name.trim() || "Friend";
+    const last = rest.join(" ");
     try {
       submitPortalSignup({
-        firstName: firstName || name.trim() || "Friend",
-        lastName: rest.join(" "),
+        firstName: first,
+        lastName: last,
         email,
         domainLabel: DOMAIN_LABEL[result.domain],
         painLevel: result.painScore,
       });
       setDone(true);
       toast.success("Your portal invite is on the way!");
+
+      // Redirect to the portal community invite with name + email prefilled
+      // so the user doesn't have to re-enter them at the portal signup form.
+      const params = new URLSearchParams({
+        firstName: first,
+        lastName: last,
+        email,
+      });
+      window.location.href = `${PORTAL_INVITE_URL}&${params.toString()}`;
     } catch {
       toast.error("Something went wrong. Try again?");
     } finally {
@@ -49,12 +66,12 @@ export function PortalDialog({ result, onClose }: { result: AuditResult; onClose
             <Mail className="h-7 w-7" />
           </span>
           <p className="text-foreground">
-            Check <span className="font-semibold">{email}</span> for your invite to the Growth
-            Portal. Your first pathway is waiting.
+            Taking you to the Growth Portal now — your name and email are already filled in.
           </p>
-          <Button className="mt-2" onClick={onClose}>
-            Done
-          </Button>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Loader2 className="h-4 w-4 animate-spin" />
+            Redirecting…
+          </div>
         </div>
       </DialogShell>
     );
