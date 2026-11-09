@@ -101,7 +101,7 @@ function Hero() {
               href="#offers"
               className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/70 px-7 py-3.5 text-base font-medium text-foreground backdrop-blur transition-colors hover:bg-blossom/40"
             >
-              See what's inside
+              See how it works
             </a>
           </div>
           <div className="mt-8 flex items-center gap-2 text-sm text-muted-foreground">
