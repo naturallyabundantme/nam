@@ -84,8 +84,8 @@ function Hero() {
           Free · 30 minutes · One clear next step
         </div>
         <h1 className="mx-auto mt-6 max-w-3xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-          Designing your perfect life? Don't do everything. Just take the{" "}
-          <span className="bg-petal bg-clip-text text-transparent">next step.</span>
+          Find out the <span className="bg-petal bg-clip-text text-transparent">#1 thing</span> you
+          need to focus on to improve your life.
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
           Trying to do everything at once won't work — it leads straight to overwhelm, analysis
