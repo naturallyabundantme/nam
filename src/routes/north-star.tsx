@@ -164,12 +164,6 @@ function Review() {
             <span className="font-display text-base font-semibold text-foreground">
               Cheyne Kilburn
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="flex items-center gap-0.5 text-petal">
-                <Star className="h-3.5 w-3.5 fill-petal" />
-              </span>
-              3 reviews · 4 weeks ago
-            </span>
           </figcaption>
         </figure>
       </div>
