@@ -93,9 +93,18 @@ function Hero() {
           this free, focused session we'll find the one move that matters most right now — so you
           can keep designing the life you want, one clear step at a time.
         </p>
-        <div className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-          <Sparkles className="h-4 w-4 text-primary" />
-          Pick a time that works for you below.
+        <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <a
+            href="#calendar"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-medium text-primary-foreground shadow-soft transition-all hover:shadow-glow"
+          >
+            <Star className="h-4 w-4" />
+            Book now
+          </a>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Sparkles className="h-4 w-4 text-primary" />
+            Pick a time that works for you below.
+          </div>
         </div>
       </div>
     </section>
@@ -165,7 +174,7 @@ function Review() {
 
 function Calendar() {
   return (
-    <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
+    <section id="calendar" className="scroll-mt-20 mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
       <div className="mb-8 text-center">
         <p className="text-sm font-medium uppercase tracking-wide text-primary">
           Book your session
