@@ -66,9 +66,10 @@ function Header() {
           to="/"
           aria-label="Back to audit"
           title="Back to audit"
-          className="inline-flex flex-none items-center justify-center rounded-full border border-border bg-card/70 p-2.5 text-foreground transition-colors hover:bg-blossom/40"
+          className="inline-flex flex-none items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-blossom/40"
         >
           <ArrowLeft className="h-4 w-4" />
+          to audit
         </Link>
       </div>
     </header>
