@@ -139,15 +139,7 @@ function Review() {
             </div>
           ))}
         </div>
-        <div className="mx-auto mt-16 max-w-2xl text-center">
-          <p className="text-sm font-medium uppercase tracking-wide text-primary">
-            What people say
-          </p>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Clarity, perspective, and feeling truly heard
-          </h2>
-        </div>
-        <figure className="mx-auto mt-10 max-w-2xl rounded-3xl border border-border bg-card p-8 text-center shadow-soft sm:p-10">
+        <figure className="mx-auto mt-16 max-w-2xl rounded-3xl border border-border bg-card p-8 text-center shadow-soft sm:p-10">
           <div className="flex items-center justify-center gap-1" aria-label="5 out of 5 stars">
             {Array.from({ length: 5 }).map((_, i) => (
               <Star key={i} className="h-5 w-5 fill-petal text-petal" />
