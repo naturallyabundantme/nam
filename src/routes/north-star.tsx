@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Leaf, Loader2, Sparkles, Star } from "lucide-react";
+import { ArrowLeft, Leaf, Loader2, Menu, Sparkles, Star, X } from "lucide-react";
 
 export const Route = createFileRoute("/north-star")({
   head: () => ({
@@ -51,6 +51,7 @@ function NorthStarPage() {
 }
 
 function Header() {
+  const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-5 py-4 sm:gap-3 sm:px-8">
@@ -67,23 +68,53 @@ function Header() {
             href="#calendar"
             aria-label="Book your session"
             title="Book your session"
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-soft transition-all hover:shadow-glow"
+            className="hidden items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-soft transition-all hover:shadow-glow sm:inline-flex"
           >
             <Star className="h-4 w-4" />
-            <span className="sm:hidden">Book</span>
-            <span className="hidden sm:inline">Book now</span>
+            Book now
           </a>
           <Link
             to="/"
             aria-label="Back to audit"
             title="Back to audit"
-            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-blossom/40"
+            className="hidden items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-blossom/40 sm:inline-flex"
           >
             <ArrowLeft className="h-4 w-4" />
             to audit
           </Link>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card/70 text-foreground transition-colors hover:bg-blossom/40 sm:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
+      {open && (
+        <div className="border-t border-border/60 bg-background/95 backdrop-blur-md sm:hidden">
+          <div className="mx-auto max-w-5xl space-y-2 px-5 py-4">
+            <a
+              href="#calendar"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-all hover:shadow-glow"
+            >
+              <Star className="h-4 w-4" />
+              Book now
+            </a>
+            <Link
+              to="/"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 rounded-2xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-blossom/40"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              to audit
+            </Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
