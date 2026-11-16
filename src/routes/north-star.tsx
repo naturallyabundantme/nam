@@ -53,24 +53,36 @@ function NorthStarPage() {
 function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-5 py-4 sm:gap-3 sm:px-8">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-petal text-primary-foreground shadow-glow">
             <Leaf className="h-5 w-5" />
           </span>
-          <span className="whitespace-nowrap font-display text-base font-semibold tracking-tight text-foreground sm:text-lg">
+          <span className="whitespace-nowrap font-display text-sm font-semibold tracking-tight text-foreground sm:text-lg">
             Naturally Abundant Me
           </span>
         </div>
-        <Link
-          to="/"
-          aria-label="Back to audit"
-          title="Back to audit"
-          className="inline-flex flex-none items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-blossom/40"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          to audit
-        </Link>
+        <div className="flex flex-none items-center gap-2">
+          <a
+            href="#calendar"
+            aria-label="Book your session"
+            title="Book your session"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-soft transition-all hover:shadow-glow"
+          >
+            <Star className="h-4 w-4" />
+            <span className="sm:hidden">Book</span>
+            <span className="hidden sm:inline">Book now</span>
+          </a>
+          <Link
+            to="/"
+            aria-label="Back to audit"
+            title="Back to audit"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-blossom/40"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            to audit
+          </Link>
+        </div>
       </div>
     </header>
   );
