@@ -1,5 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, HeartHandshake, Leaf, Sparkles, Heart, Briefcase, Compass } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import {
+  ArrowDown,
+  HeartHandshake,
+  Leaf,
+  Sparkles,
+  Heart,
+  Briefcase,
+  Compass,
+  Star,
+} from "lucide-react";
 
 import { AuditQuiz } from "@/components/audit/audit-quiz";
 
@@ -58,13 +67,22 @@ function Header() {
             Naturally Abundant Me
           </span>
         </div>
-        <a
-          href="#audit"
-          className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-        >
-          Take the audit
-          <ArrowDown className="h-3.5 w-3.5" />
-        </a>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Link
+            to="/north-star"
+            className="hidden items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-blossom/40 sm:inline-flex"
+          >
+            <Star className="h-3.5 w-3.5 text-primary" />
+            North Star Session
+          </Link>
+          <a
+            href="#audit"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            Take the audit
+            <ArrowDown className="h-3.5 w-3.5" />
+          </a>
+        </div>
       </div>
     </header>
   );
