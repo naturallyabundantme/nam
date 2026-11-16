@@ -53,21 +53,22 @@ function NorthStarPage() {
 function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-petal text-primary-foreground shadow-glow">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-petal text-primary-foreground shadow-glow">
             <Leaf className="h-5 w-5" />
           </span>
-          <span className="font-display text-lg font-semibold tracking-tight text-foreground">
+          <span className="whitespace-nowrap font-display text-base font-semibold tracking-tight text-foreground sm:text-lg">
             Naturally Abundant Me
           </span>
         </div>
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-blossom/40"
+          aria-label="Back to audit"
+          title="Back to audit"
+          className="inline-flex flex-none items-center justify-center rounded-full border border-border bg-card/70 p-2.5 text-foreground transition-colors hover:bg-blossom/40"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Back to audit
+          <ArrowLeft className="h-4 w-4" />
         </Link>
       </div>
     </header>
