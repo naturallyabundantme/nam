@@ -281,8 +281,8 @@ function Footer() {
           have with yourself.
         </p>
         <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-background/10 pt-6 text-xs text-background/50 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Naturally Abundant Me. All growth reserved.</p>
-          <p>Made for people becoming who they're becoming.</p>
+          <p>© {new Date().getFullYear()} Growth Monster.</p>
+          <p>Naturally Abundant Me is a service offered by Growth Monster.</p>
         </div>
       </div>
     </footer>
