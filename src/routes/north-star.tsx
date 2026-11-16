@@ -5,20 +5,20 @@ import { ArrowLeft, Leaf, Loader2, Sparkles, Star } from "lucide-react";
 export const Route = createFileRoute("/north-star")({
   head: () => ({
     meta: [
-      { title: "North Star Clarity Session — Naturally Abundant Me" },
+      { title: "Designing Your Perfect Life — North Star Clarity Session" },
       {
         name: "description",
         content:
-          "A free, focused 1:1 North Star Clarity Session. Bring the honest picture of where you're stuck in your relationships — we'll map your way through it, together.",
+          "Trying to do everything at once won't work. In this free North Star Clarity Session, we find the one next step that matters most — so you can keep designing the life you want, one step at a time.",
       },
       {
         property: "og:title",
-        content: "North Star Clarity Session — Naturally Abundant Me",
+        content: "Designing Your Perfect Life — North Star Clarity Session",
       },
       {
         property: "og:description",
         content:
-          "A free, focused 1:1 session. Bring where you're stuck — self, intimate, or work — and leave with a clear way through.",
+          "You don't have to do everything. You just have to know — and take — the next step. A free, focused session to find it.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -84,14 +84,14 @@ function Hero() {
           Free · 30 minutes · One clear next step
         </div>
         <h1 className="mx-auto mt-6 max-w-3xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-          You don't need to do everything. Just know what to do{" "}
-          <span className="bg-petal bg-clip-text text-transparent">first.</span>
+          Designing your perfect life? Don't do everything. Just take the{" "}
+          <span className="bg-petal bg-clip-text text-transparent">next step.</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          Self-development isn't a nice-to-have — it's required for the life you actually want. But
-          trying to fix it all at once leads straight to overwhelm, analysis paralysis, and burnout.
-          In this free, focused session we'll cut through the noise and find the ONE thing that
-          matters most right now — so you can move forward one clear step at a time.
+          Trying to do everything at once won't work — it leads straight to overwhelm, analysis
+          paralysis, and burnout. All you need is to know what the next step is, and take it. In
+          this free, focused session we'll find the one move that matters most right now — so you
+          can keep designing the life you want, one clear step at a time.
         </p>
         <div className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
           <Sparkles className="h-4 w-4 text-primary" />
