@@ -103,10 +103,43 @@ function Hero() {
 }
 
 function Review() {
+  const points = [
+    {
+      title: "Real, not surface",
+      desc: "Someone who can actually see your blind spots — not a checklist.",
+    },
+    {
+      title: "One clear next step",
+      desc: "Leave with the next move, not another overwhelming to-do list.",
+    },
+    {
+      title: "Zero pressure",
+      desc: "This is a clarity session, not a sales call. You decide what's next.",
+    },
+  ];
   return (
     <section className="border-b border-border/60 bg-blush/30">
-      <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-medium uppercase tracking-wide text-primary">
+            What you get from it
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Clear, kind, and genuinely useful
+          </h2>
+        </div>
+        <div className="mt-12 grid gap-6 sm:grid-cols-3">
+          {points.map((p) => (
+            <div key={p.title} className="rounded-2xl border border-border bg-card p-6 shadow-soft">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blossom/50 text-primary">
+                <Star className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 font-display text-xl font-semibold text-foreground">{p.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mx-auto mt-16 max-w-2xl text-center">
           <p className="text-sm font-medium uppercase tracking-wide text-primary">
             What people say
           </p>
@@ -114,7 +147,7 @@ function Review() {
             Clarity, perspective, and feeling truly heard
           </h2>
         </div>
-        <figure className="mt-10 rounded-3xl border border-border bg-card p-8 text-center shadow-soft sm:p-10">
+        <figure className="mx-auto mt-10 max-w-2xl rounded-3xl border border-border bg-card p-8 text-center shadow-soft sm:p-10">
           <div className="flex items-center justify-center gap-1" aria-label="5 out of 5 stars">
             {Array.from({ length: 5 }).map((_, i) => (
               <Star key={i} className="h-5 w-5 fill-petal text-petal" />
