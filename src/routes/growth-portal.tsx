@@ -46,7 +46,7 @@ export const Route = createFileRoute("/growth-portal")({
 // Growth Portal community invite — same redirect the audit routes to, with
 // UTM tracking appended so the portal/CRM attributes the visit to this page.
 const PORTAL_INVITE_URL =
-  "https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6af10d7d38e4bb73e05ae04d";
+  "https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6afaa7149377883961956457";
 
 function buildPortalUrl() {
   const params = new URLSearchParams({

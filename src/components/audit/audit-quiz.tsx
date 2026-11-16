@@ -31,7 +31,7 @@ const DOMAIN_ICON: Record<Domain, React.ComponentType<{ className?: string }>> =
 // params appended so the portal/CRM attributes the visit to this audit/site —
 // no intermediate form, so people don't have to enter their details twice.
 const PORTAL_INVITE_URL =
-  "https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6af10d7d38e4bb73e05ae04d";
+  "https://portal.mygrowthmonster.com/communities/groups/naturally-abundant-me/home?invite=6afaa7149377883961956457";
 
 function buildPortalUrl() {
   const params = new URLSearchParams({
