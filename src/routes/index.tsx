@@ -70,14 +70,15 @@ function Header() {
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
             to="/north-star"
-            className="hidden items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-blossom/40 sm:inline-flex"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-blossom/40 sm:px-4 sm:text-sm"
           >
             <Star className="h-3.5 w-3.5 text-primary" />
-            North Star Session
+            <span className="hidden sm:inline">North Star Session</span>
+            <span className="sm:hidden">North Star</span>
           </Link>
           <a
             href="#audit"
-            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:px-4 sm:text-sm"
           >
             Take the audit
             <ArrowDown className="h-3.5 w-3.5" />
