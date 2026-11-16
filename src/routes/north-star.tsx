@@ -84,13 +84,14 @@ function Hero() {
           Free · 30 minutes · One clear next step
         </div>
         <h1 className="mx-auto mt-6 max-w-3xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-          Your North Star{" "}
-          <span className="bg-petal bg-clip-text text-transparent">Clarity Session</span>
+          You don't need to do everything. Just know what to do{" "}
+          <span className="bg-petal bg-clip-text text-transparent">first.</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-          Bring the honest picture of where you're stuck — with yourself, in your intimate & close
-          relationships, or at work. We'll look at the whole thing together and map your way through
-          it. No script, no pressure.
+          Self-development isn't a nice-to-have — it's required for the life you actually want. But
+          trying to fix it all at once leads straight to overwhelm, analysis paralysis, and burnout.
+          In this free, focused session we'll cut through the noise and find the ONE thing that
+          matters most right now — so you can move forward one clear step at a time.
         </p>
         <div className="mt-8 flex items-center justify-center gap-2 text-sm text-muted-foreground">
           <Sparkles className="h-4 w-4 text-primary" />
