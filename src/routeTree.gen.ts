@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GrowthPortalRouteImport } from './routes/growth-portal'
 import { Route as NorthStarRouteImport } from './routes/north-star'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GrowthPortalRoute = GrowthPortalRouteImport.update({
+  id: '/growth-portal',
+  path: '/growth-portal',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NorthStarRoute = NorthStarRouteImport.update({
@@ -25,27 +31,31 @@ const NorthStarRoute = NorthStarRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/growth-portal': typeof GrowthPortalRoute
   '/north-star': typeof NorthStarRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/growth-portal': typeof GrowthPortalRoute
   '/north-star': typeof NorthStarRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/growth-portal': typeof GrowthPortalRoute
   '/north-star': typeof NorthStarRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/north-star'
+  fullPaths: '/' | '/growth-portal' | '/north-star'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/north-star'
-  id: '__root__' | '/' | '/north-star'
+  to: '/' | '/growth-portal' | '/north-star'
+  id: '__root__' | '/' | '/growth-portal' | '/north-star'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GrowthPortalRoute: typeof GrowthPortalRoute
   NorthStarRoute: typeof NorthStarRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/growth-portal': {
+      id: '/growth-portal'
+      path: '/growth-portal'
+      fullPath: '/growth-portal'
+      preLoaderRoute: typeof GrowthPortalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/north-star': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GrowthPortalRoute: GrowthPortalRoute,
   NorthStarRoute: NorthStarRoute,
 }
 export const routeTree = rootRouteImport
