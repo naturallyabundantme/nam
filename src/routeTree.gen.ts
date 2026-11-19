@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as GrowthPortalRouteImport } from './routes/growth-portal'
 import { Route as NorthStarRouteImport } from './routes/north-star'
+import { Route as SprintRouteImport } from './routes/sprint'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const NorthStarRoute = NorthStarRouteImport.update({
   path: '/north-star',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SprintRoute = SprintRouteImport.update({
+  id: '/sprint',
+  path: '/sprint',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/growth-portal': typeof GrowthPortalRoute
   '/north-star': typeof NorthStarRoute
+  '/sprint': typeof SprintRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/growth-portal': typeof GrowthPortalRoute
   '/north-star': typeof NorthStarRoute
+  '/sprint': typeof SprintRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/growth-portal': typeof GrowthPortalRoute
   '/north-star': typeof NorthStarRoute
+  '/sprint': typeof SprintRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/growth-portal' | '/north-star'
+  fullPaths: '/' | '/growth-portal' | '/north-star' | '/sprint'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/growth-portal' | '/north-star'
-  id: '__root__' | '/' | '/growth-portal' | '/north-star'
+  to: '/' | '/growth-portal' | '/north-star' | '/sprint'
+  id: '__root__' | '/' | '/growth-portal' | '/north-star' | '/sprint'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   GrowthPortalRoute: typeof GrowthPortalRoute
   NorthStarRoute: typeof NorthStarRoute
+  SprintRoute: typeof SprintRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NorthStarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sprint': {
+      id: '/sprint'
+      path: '/sprint'
+      fullPath: '/sprint'
+      preLoaderRoute: typeof SprintRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   GrowthPortalRoute: GrowthPortalRoute,
   NorthStarRoute: NorthStarRoute,
+  SprintRoute: SprintRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,516 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Flame,
+  Leaf,
+  Menu,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Target,
+  TrendingUp,
+  Trophy,
+  X,
+  Zap,
+} from "lucide-react";
+
+import { PaymentCheckoutBlock } from "@/integrations/payments";
+
+export const Route = createFileRoute("/sprint")({
+  head: () => ({
+    meta: [
+      { title: "The 6-Week Sprint — One Transformation, Skin in the Game" },
+      {
+        name: "description",
+        content:
+          "A 6-week intensive that turns overwhelm into momentum. Put skin in the game, do the work, earn your deposit back — then roll it into the full program when you're ready.",
+      },
+      {
+        property: "og:title",
+        content: "The 6-Week Sprint — One Transformation, Skin in the Game",
+      },
+      {
+        property: "og:description",
+        content:
+          "Six focused weeks. One clear transformation. A deposit that holds you accountable and a guarantee that rewards the work — then rolls into the program that follows.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: SprintPage,
+});
+
+function SprintPage() {
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      <main>
+        <Hero />
+        <Problem />
+        <Offer />
+        <Inside />
+        <Guarantee />
+        <Enroll />
+        <Review />
+        <FinalCta />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function Header() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-5 py-4 sm:gap-3 sm:px-8">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-petal text-primary-foreground shadow-glow">
+            <Leaf className="h-5 w-5" />
+          </span>
+          <span className="whitespace-nowrap font-display text-sm font-semibold tracking-tight text-foreground sm:text-lg">
+            Naturally Abundant Me
+          </span>
+        </div>
+        <div className="flex flex-none items-center gap-2">
+          <a
+            href="#enroll"
+            aria-label="Start the sprint"
+            title="Start the sprint"
+            className="hidden items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-soft transition-all hover:shadow-glow sm:inline-flex"
+          >
+            <Flame className="h-4 w-4" />
+            Start the sprint
+          </a>
+          <Link
+            to="/"
+            aria-label="Back to audit"
+            title="Back to audit"
+            className="hidden items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-blossom/40 sm:inline-flex"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            to audit
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card/70 text-foreground transition-colors hover:bg-blossom/40 sm:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <div className="border-t border-border/60 bg-background/95 backdrop-blur-md sm:hidden">
+          <div className="mx-auto max-w-5xl space-y-2 px-5 py-4">
+            <a
+              href="#enroll"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-all hover:shadow-glow"
+            >
+              <Flame className="h-4 w-4" />
+              Start the sprint
+            </a>
+            <Link
+              to="/"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 rounded-2xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-blossom/40"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              to audit
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="relative overflow-hidden border-b border-border/60">
+      <div className="absolute inset-0 bg-hero" aria-hidden="true" />
+      <div className="relative mx-auto max-w-5xl px-5 py-16 text-center sm:px-8 sm:py-24">
+        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
+          <Flame className="h-3.5 w-3.5 text-primary" />
+          6-Week Sprint · Limited cohort
+        </div>
+        <h1 className="mx-auto mt-6 max-w-3xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
+          Stop trying to fix everything.{" "}
+          <span className="bg-petal bg-clip-text text-transparent">
+            Six weeks, one clear transformation.
+          </span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          You weren't born knowing how to use your mind any more than your body — both take
+          practice. The 6-Week Sprint is the intensive that gives you the one skill that moves
+          everything, with a deposit that keeps you committed and a guarantee that rewards the work.
+        </p>
+        <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <a
+            href="#enroll"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-medium text-primary-foreground shadow-soft transition-all hover:shadow-glow"
+          >
+            <Flame className="h-4 w-4" />
+            Claim your spot
+            <ArrowRight className="h-4 w-4" />
+          </a>
+          <Link
+            to="/north-star"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/70 px-7 py-3.5 text-base font-medium text-foreground backdrop-blur transition-colors hover:bg-blossom/40"
+          >
+            <Star className="h-4 w-4 text-primary" />
+            Not sure? Try a free session first
+          </Link>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+          <span className="flex items-center gap-1.5">
+            <ShieldCheck className="h-4 w-4 text-primary" />
+            Earn-it-back guarantee
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Target className="h-4 w-4 text-primary" />
+            One measurable 6-week milestone
+          </span>
+          <span className="flex items-center gap-1.5">
+            <Trophy className="h-4 w-4 text-primary" />
+            Rolls into the full program
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Problem() {
+  return (
+    <section className="border-b border-border/60 bg-blush/30">
+      <div className="mx-auto max-w-3xl px-5 py-16 text-center sm:px-8 sm:py-24">
+        <p className="text-sm font-medium uppercase tracking-wide text-primary">The trap</p>
+        <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          Trying to do everything at once is how nothing gets done
+        </h2>
+        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+          You know there are things you could be doing right now to improve your life. That list
+          gets long, the overwhelm creeps in, and analysis paralysis sets in. So you either give up
+          — or push through until you burn out. Both are horrible outcomes. The Sprint exists to end
+          that loop.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Offer() {
+  const levers = [
+    {
+      icon: Target,
+      tag: "Lever 01",
+      title: "Skin in the game",
+      desc: "You put a deposit down upfront to join the cohort. It's not a fee — it's commitment. Skin in the game is what turns 'I should' into 'I'm doing it.'",
+    },
+    {
+      icon: ShieldCheck,
+      tag: "Lever 02",
+      title: "The earn-it-back guarantee",
+      desc: "Show up to every call, complete every worksheet, run the daily tracker — and hit your 6-week milestone — and you earn your deposit back. Do the work, win it back.",
+    },
+    {
+      icon: TrendingUp,
+      tag: "Lever 03",
+      title: "The Week-4 rollover",
+      desc: "At week four, when the breakthrough lands, we map the next 12 months together. Enroll in the core program on that call and 100% of your Sprint investment rolls straight in.",
+    },
+    {
+      icon: Zap,
+      tag: "Lever 04",
+      title: "The VIP Accelerator bump",
+      desc: "At enrollment, add two private 1:1 breakthrough sessions to go deeper, faster — the point-of-sale upgrade for people who want the fast lane.",
+    },
+  ];
+  return (
+    <section className="border-b border-border/60">
+      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-medium uppercase tracking-wide text-primary">How it's built</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Four levers, one offer designed to actually get you there
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            The Sprint isn't a course you buy and forget. It's a money model engineered around
+            accountability, reward, and a clear next step.
+          </p>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {levers.map((l) => (
+            <div
+              key={l.title}
+              className="flex flex-col rounded-3xl border border-border bg-card p-7 shadow-soft"
+            >
+              <div className="flex items-center justify-between">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-petal text-primary-foreground shadow-soft">
+                  <l.icon className="h-6 w-6" />
+                </span>
+                <span className="rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground">
+                  {l.tag}
+                </span>
+              </div>
+              <h3 className="mt-5 font-display text-xl font-semibold text-foreground">{l.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{l.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Inside() {
+  const weeks = [
+    {
+      n: "01",
+      title: "See the whole picture",
+      desc: "We map where you actually are — not where you think you should be — and name the one milestone that matters most for the next six weeks.",
+    },
+    {
+      n: "02",
+      title: "Pick the one skill",
+      desc: "Not ten habits. One skill, in the order that actually works. You leave week two knowing exactly what you're practicing and why.",
+    },
+    {
+      n: "03",
+      title: "Build the daily reps",
+      desc: "We install the daily tracker and the triggers that make the new skill your default — the small, repeatable work underneath every real change.",
+    },
+    {
+      n: "04",
+      title: "The breakthrough + the rollover",
+      desc: "This is where momentum peaks. We hold your 1:1 roadmap call, lock in your win, and map the path into the full program — with your investment rolling forward.",
+    },
+    {
+      n: "05",
+      title: "Hold it through the hard day",
+      desc: "The fallback plan that means a bad day never costs you the streak. You learn to regulate the emotion without it running the show.",
+    },
+    {
+      n: "06",
+      title: "Make it stick — and earn it back",
+      desc: "Prove the milestone, collect your deposit back, and decide what's next. You leave with a skill that's yours for life, not another to-do list.",
+    },
+  ];
+  return (
+    <section className="border-b border-border/60 bg-blush/30">
+      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-medium uppercase tracking-wide text-primary">
+            Inside the sprint
+          </p>
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Six weeks, skill by skill
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            Each week is one focused step in the order that actually works — so you always know what
+            the next one is.
+          </p>
+        </div>
+        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {weeks.map((w) => (
+            <li
+              key={w.n}
+              className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-soft"
+            >
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-petal font-display text-sm font-semibold text-primary-foreground shadow-soft">
+                {w.n}
+              </span>
+              <h3 className="mt-4 font-display text-lg font-semibold text-foreground">{w.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{w.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function Guarantee() {
+  const rules = [
+    "Attend 100% of the weekly calls",
+    "Complete all six weekly implementation worksheets",
+    "Run the daily habit tracker every day",
+    "Hit your defined 6-week milestone",
+  ];
+  return (
+    <section className="border-b border-border/60">
+      <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="overflow-hidden rounded-3xl border border-primary bg-card shadow-glow">
+          <div className="bg-petal px-6 py-10 text-primary-foreground sm:px-10 md:py-12">
+            <div className="flex items-center gap-2 text-sm font-medium text-primary-foreground/80">
+              <ShieldCheck className="h-4 w-4" />
+              The earn-it-back guarantee
+            </div>
+            <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              Do the work, earn your deposit back
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
+              Life coaching outcomes can feel subjective, so we tie the guarantee to measurable
+              execution — not a vibe. Meet every one of these and you get your deposit returned in
+              full:
+            </p>
+            <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              {rules.map((r) => (
+                <li
+                  key={r}
+                  className="flex items-start gap-2.5 rounded-2xl bg-primary-foreground/15 px-4 py-3 text-sm font-medium text-primary-foreground"
+                >
+                  <Check className="mt-0.5 h-4 w-4 flex-none" />
+                  {r}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-sm text-primary-foreground/80">
+              Do the work and you'll have a breakthrough worth a testimonial. Don't, and the deposit
+              funds the work of acquiring the people who do — which is exactly what keeps the cohort
+              honest.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Enroll() {
+  return (
+    <section id="enroll" className="scroll-mt-20 border-b border-border/60 bg-blush/30">
+      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-medium uppercase tracking-wide text-primary">Enroll now</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            Claim your spot in the 6-Week Sprint
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            Six focused weeks. One clear transformation. Your deposit is skin in the game — and it
+            can roll straight into the full program when you're ready. Choose your option below to
+            enroll.
+          </p>
+        </div>
+        <div className="mt-10 w-full">
+          <PaymentCheckoutBlock
+            checkoutMode="all"
+            layout="two-step"
+            fields={{ phone: "optional" }}
+          />
+        </div>
+        <p className="mx-auto mt-6 max-w-xl text-center text-xs text-muted-foreground">
+          Options appear here once the Sprint and VIP Accelerator products are added in More →
+          Payments. Name and email are required to enroll; the rest is up to you.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function Review() {
+  return (
+    <section className="border-b border-border/60">
+      <div className="mx-auto max-w-3xl px-5 py-16 text-center sm:px-8 sm:py-24">
+        <figure className="rounded-3xl border border-border bg-card p-8 shadow-soft sm:p-12">
+          <div className="flex items-center justify-center gap-1" aria-label="5 out of 5 stars">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} className="h-5 w-5 fill-petal text-petal" />
+            ))}
+          </div>
+          <blockquote className="mt-6">
+            <p className="font-display text-xl font-medium leading-relaxed text-foreground sm:text-2xl">
+              &ldquo;Beautiful little taste of the quality heartfelt work that Kushner does. Even in
+              a short time I was helped gain clarity and perspective and felt so heard. Very
+              grateful for such an experience.&rdquo;
+            </p>
+          </blockquote>
+          <figcaption className="mt-6 text-sm text-muted-foreground">
+            <span className="font-display text-base font-semibold text-foreground">
+              Cheyne Kilburn
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+function FinalCta() {
+  return (
+    <section className="border-b border-border/60 bg-blush/30">
+      <div className="mx-auto max-w-3xl px-5 py-16 text-center sm:px-8 sm:py-24">
+        <Sparkles className="mx-auto h-8 w-8 text-primary" />
+        <h2 className="mt-5 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          One skill. Six weeks. A different life on the other side.
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+          You don't need to do everything. You need to do the next thing — and then the one after
+          that. The Sprint is how that starts.
+        </p>
+        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <a
+            href="#enroll"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-medium text-primary-foreground shadow-soft transition-all hover:shadow-glow"
+          >
+            <Flame className="h-4 w-4" />
+            Claim your spot
+          </a>
+          <Link
+            to="/growth-portal"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card/70 px-7 py-3.5 text-base font-medium text-foreground backdrop-blur transition-colors hover:bg-blossom/40"
+          >
+            <Leaf className="h-4 w-4 text-primary" />
+            Or start free in the Growth Portal
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t border-border/60 bg-foreground text-background">
+      <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-petal text-primary-foreground">
+            <Leaf className="h-5 w-5" />
+          </span>
+          <span className="font-display text-lg font-semibold tracking-tight">
+            Naturally Abundant Me
+          </span>
+        </div>
+        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <Link to="/" className="text-background/80 transition-colors hover:text-background">
+            Relationship audit
+          </Link>
+          <Link
+            to="/north-star"
+            className="text-background/80 transition-colors hover:text-background"
+          >
+            North Star Session
+          </Link>
+          <Link
+            to="/growth-portal"
+            className="text-background/80 transition-colors hover:text-background"
+          >
+            Free Growth Portal
+          </Link>
+        </div>
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-background/10 pt-6 text-xs text-background/50 sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} Growth Monster.</p>
+          <p>Naturally Abundant Me is a service offered by Growth Monster.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

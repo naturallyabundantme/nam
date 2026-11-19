@@ -280,6 +280,17 @@ function Footer() {
           Growth pathways for the relationships that shape everything — starting with the one you
           have with yourself.
         </p>
+        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <Link to="/sprint" className="text-background/80 transition-colors hover:text-background">
+            6-Week Sprint
+          </Link>
+          <Link
+            to="/growth-portal"
+            className="text-background/80 transition-colors hover:text-background"
+          >
+            Free Growth Portal
+          </Link>
+        </div>
         <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-background/10 pt-6 text-xs text-background/50 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Growth Monster.</p>
           <p>Naturally Abundant Me is a service offered by Growth Monster.</p>
