@@ -148,7 +148,8 @@ function Hero() {
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
           You weren't born knowing how to use your mind any more than your body — both take
           practice. The 6-Week Sprint is the intensive that gives you the one skill that moves
-          everything, with a deposit that keeps you committed and a guarantee that rewards the work.
+          everything. Your deposit isn't a fee — it's an investment in showing up, and the guarantee
+          rewards you for doing the work.
         </p>
         <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <a
@@ -207,7 +208,7 @@ function Offer() {
       icon: Target,
       tag: "Lever 01",
       title: "Skin in the game",
-      desc: "You put a deposit down upfront to join the cohort. It's not a fee — it's commitment. Skin in the game is what turns 'I should' into 'I'm doing it.'",
+      desc: "You put a deposit down upfront to join the cohort. It's not a fee — it's an investment in showing up. Skin in the game is what turns 'I should' into 'I'm doing it.'",
     },
     {
       icon: ShieldCheck,
@@ -340,9 +341,9 @@ function Guarantee() {
               Do the work, earn your deposit back
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
-              Life coaching outcomes can feel subjective, so we tie the guarantee to measurable
-              execution — not a vibe. Meet every one of these and you get your deposit returned in
-              full:
+              Your deposit is an investment in doing the work. Life coaching outcomes can feel
+              subjective, so we tie the guarantee to measurable execution — not a vibe. Meet every
+              one of these and you get your deposit returned in full, in cash:
             </p>
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
               {rules.map((r) => (
