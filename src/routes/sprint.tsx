@@ -1,11 +1,12 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
   Flame,
   Leaf,
+  Loader2,
   Menu,
   Quote,
   ShieldCheck,
@@ -15,7 +16,11 @@ import {
   X,
 } from "lucide-react";
 
-import { PaymentCheckoutBlock } from "@/integrations/payments";
+import { PaymentCheckoutBlock, getCatalogProduct } from "@/integrations/payments";
+
+/** Internal product id for the 6-Week Sprint, configured in Payments. */
+const SPRINT_PRODUCT_ID = "6afe6f66c4fb2d02061ddb10";
+const SELECTION_KEY = "vibe.checkout.selection.v1";
 
 export const Route = createFileRoute("/sprint")({
   head: () => ({
@@ -366,6 +371,56 @@ function Guarantee() {
 
 function Enroll() {
   const navigate = useNavigate();
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [product, setProduct] = useState<{
+    name: string;
+    price: number;
+    currency: string;
+  } | null>(null);
+
+  // Load the Sprint product from the catalog and pre-select its price so the
+  // checkout form sells only this product (not every configured product).
+  useEffect(() => {
+    let cancelled = false;
+    void getCatalogProduct(SPRINT_PRODUCT_ID)
+      .then((p) => {
+        if (cancelled) return;
+        const price = p.prices.find((pr) => !pr.sold_out) ?? p.prices[0];
+        if (!price) {
+          setStatus("error");
+          setErrorMsg("This offer isn't available right now. Please check back shortly.");
+          return;
+        }
+        try {
+          window.localStorage.setItem(
+            SELECTION_KEY,
+            JSON.stringify({ items: [{ priceId: price.id, quantity: 1 }] }),
+          );
+        } catch {
+          // localStorage may be unavailable (private mode); the block still
+          // reads its own fallback, so we continue.
+        }
+        setProduct({ name: p.name, price: price.amount, currency: price.currency ?? "USD" });
+        setStatus("ready");
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        setStatus("error");
+        setErrorMsg(
+          err instanceof Error
+            ? "We couldn't load the checkout. Please refresh or try again."
+            : "We couldn't load the checkout. Please refresh or try again.",
+        );
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const fmt = (amount: number, currency: string) =>
+    new Intl.NumberFormat(undefined, { style: "currency", currency }).format(amount);
+
   return (
     <section id="enroll" className="scroll-mt-20 border-b border-border/60 bg-blush/30">
       <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
@@ -376,17 +431,46 @@ function Enroll() {
           </h2>
           <p className="mt-3 text-muted-foreground">
             Six focused weeks. One clear transformation. Your deposit is skin in the game — and the
-            earn-it-back guarantee rewards the work. Choose your option below to enroll.
+            earn-it-back guarantee rewards the work. Complete the form below to enroll.
           </p>
         </div>
-        <div className="mt-10 w-full">
-          <PaymentCheckoutBlock
-            checkoutMode="all"
-            layout="two-step"
-            fields={{ phone: "optional" }}
-            upsellPath="/vip-accelerator"
-            onSuccess={() => navigate({ to: "/thank-you" })}
-          />
+
+        <div className="mx-auto mt-8 max-w-md rounded-2xl border border-border bg-card p-5 shadow-soft">
+          <div className="flex items-center justify-between gap-4">
+            <div className="min-w-0">
+              <p className="font-display text-base font-semibold text-foreground">
+                {product?.name ?? "6-Week Sprint"}
+              </p>
+              <p className="text-xs text-muted-foreground">One-time deposit · Cohort enrollment</p>
+            </div>
+            {product && (
+              <p className="font-display text-xl font-semibold text-foreground">
+                {fmt(product.price, product.currency)}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-8 w-full">
+          {status === "loading" && (
+            <div className="flex items-center justify-center gap-2 rounded-2xl border border-border bg-card p-10 text-sm text-muted-foreground">
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Loading your order form…
+            </div>
+          )}
+          {status === "error" && (
+            <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-center text-sm text-destructive">
+              {errorMsg}
+            </div>
+          )}
+          {status === "ready" && (
+            <PaymentCheckoutBlock
+              layout="two-step"
+              fields={{ phone: "optional" }}
+              upsellPath="/vip-accelerator"
+              onSuccess={() => navigate({ to: "/thank-you" })}
+            />
+          )}
         </div>
         <p className="mx-auto mt-6 max-w-xl text-center text-xs text-muted-foreground">
           Your deposit is your skin in the game. Complete your details to claim your spot in the
