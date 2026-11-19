@@ -19,7 +19,7 @@ import {
 import { PaymentCheckoutBlock, getCatalogProduct } from "@/integrations/payments";
 
 /** Internal product id for the 6-Week Sprint, configured in Payments. */
-const SPRINT_PRODUCT_ID = "6afe6f66c4fb2d02061ddb10";
+const SPRINT_PRODUCT_ID = "6afe756baae9def6dda0f20d";
 const SELECTION_KEY = "vibe.checkout.selection.v1";
 
 export const Route = createFileRoute("/sprint")({
