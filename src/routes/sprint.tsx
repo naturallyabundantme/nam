@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   ArrowLeft,
@@ -12,8 +12,6 @@ import {
   Sparkles,
   Star,
   Target,
-  TrendingUp,
-  Trophy,
   X,
   Zap,
 } from "lucide-react";
@@ -179,10 +177,6 @@ function Hero() {
             <Target className="h-4 w-4 text-primary" />
             One measurable 6-week milestone
           </span>
-          <span className="flex items-center gap-1.5">
-            <Trophy className="h-4 w-4 text-primary" />
-            Rolls into the full program
-          </span>
         </div>
       </div>
     </section>
@@ -223,14 +217,8 @@ function Offer() {
       desc: "Show up to every call, complete every worksheet, run the daily tracker — and hit your 6-week milestone — and you earn your deposit back. Do the work, win it back.",
     },
     {
-      icon: TrendingUp,
-      tag: "Lever 03",
-      title: "The Week-4 rollover",
-      desc: "At week four, when the breakthrough lands, we map the next 12 months together. Enroll in the core program on that call and 100% of your Sprint investment rolls straight in.",
-    },
-    {
       icon: Zap,
-      tag: "Lever 04",
+      tag: "Lever 03",
       title: "The VIP Accelerator bump",
       desc: "At enrollment, add two private 1:1 breakthrough sessions to go deeper, faster — the point-of-sale upgrade for people who want the fast lane.",
     },
@@ -241,7 +229,7 @@ function Offer() {
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-medium uppercase tracking-wide text-primary">How it's built</p>
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Four levers, one offer designed to actually get you there
+            Three levers, one offer designed to actually get you there
           </h2>
           <p className="mt-3 text-muted-foreground">
             The Sprint isn't a course you buy and forget. It's a money model engineered around
@@ -291,8 +279,8 @@ function Inside() {
     },
     {
       n: "04",
-      title: "The breakthrough + the rollover",
-      desc: "This is where momentum peaks. We hold your 1:1 roadmap call, lock in your win, and map the path into the full program — with your investment rolling forward.",
+      title: "The breakthrough",
+      desc: "This is where momentum peaks. We hold your 1:1 roadmap call, lock in your win, and map exactly what comes next — so you leave week four with the breakthrough and a clear path forward.",
     },
     {
       n: "05",
@@ -387,6 +375,7 @@ function Guarantee() {
 }
 
 function Enroll() {
+  const navigate = useNavigate();
   return (
     <section id="enroll" className="scroll-mt-20 border-b border-border/60 bg-blush/30">
       <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
@@ -396,9 +385,8 @@ function Enroll() {
             Claim your spot in the 6-Week Sprint
           </h2>
           <p className="mt-3 text-muted-foreground">
-            Six focused weeks. One clear transformation. Your deposit is skin in the game — and it
-            can roll straight into the full program when you're ready. Choose your option below to
-            enroll.
+            Six focused weeks. One clear transformation. Your deposit is skin in the game — and the
+            earn-it-back guarantee rewards the work. Choose your option below to enroll.
           </p>
         </div>
         <div className="mt-10 w-full">
@@ -406,11 +394,13 @@ function Enroll() {
             checkoutMode="all"
             layout="two-step"
             fields={{ phone: "optional" }}
+            upsellPath="/vip-accelerator"
+            onSuccess={() => navigate({ to: "/thank-you" })}
           />
         </div>
         <p className="mx-auto mt-6 max-w-xl text-center text-xs text-muted-foreground">
-          Options appear here once the Sprint and VIP Accelerator products are added in More →
-          Payments. Name and email are required to enroll; the rest is up to you.
+          Options appear here once the Sprint product is added in More → Payments. Name and email
+          are required to enroll; the rest is up to you.
         </p>
       </div>
     </section>

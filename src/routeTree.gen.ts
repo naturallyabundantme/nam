@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as GrowthPortalRouteImport } from './routes/growth-portal'
 import { Route as NorthStarRouteImport } from './routes/north-star'
 import { Route as SprintRouteImport } from './routes/sprint'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
+import { Route as VipAcceleratorRouteImport } from './routes/vip-accelerator'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +36,32 @@ const SprintRoute = SprintRouteImport.update({
   path: '/sprint',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ThankYouRoute = ThankYouRouteImport.update({
+  id: '/thank-you',
+  path: '/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VipAcceleratorRoute = VipAcceleratorRouteImport.update({
+  id: '/vip-accelerator',
+  path: '/vip-accelerator',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/growth-portal': typeof GrowthPortalRoute
   '/north-star': typeof NorthStarRoute
   '/sprint': typeof SprintRoute
+  '/thank-you': typeof ThankYouRoute
+  '/vip-accelerator': typeof VipAcceleratorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/growth-portal': typeof GrowthPortalRoute
   '/north-star': typeof NorthStarRoute
   '/sprint': typeof SprintRoute
+  '/thank-you': typeof ThankYouRoute
+  '/vip-accelerator': typeof VipAcceleratorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +69,34 @@ export interface FileRoutesById {
   '/growth-portal': typeof GrowthPortalRoute
   '/north-star': typeof NorthStarRoute
   '/sprint': typeof SprintRoute
+  '/thank-you': typeof ThankYouRoute
+  '/vip-accelerator': typeof VipAcceleratorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/growth-portal' | '/north-star' | '/sprint'
+  fullPaths:
+    | '/'
+    | '/growth-portal'
+    | '/north-star'
+    | '/sprint'
+    | '/thank-you'
+    | '/vip-accelerator'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/growth-portal' | '/north-star' | '/sprint'
-  id: '__root__' | '/' | '/growth-portal' | '/north-star' | '/sprint'
+  to:
+    | '/'
+    | '/growth-portal'
+    | '/north-star'
+    | '/sprint'
+    | '/thank-you'
+    | '/vip-accelerator'
+  id:
+    | '__root__'
+    | '/'
+    | '/growth-portal'
+    | '/north-star'
+    | '/sprint'
+    | '/thank-you'
+    | '/vip-accelerator'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +104,8 @@ export interface RootRouteChildren {
   GrowthPortalRoute: typeof GrowthPortalRoute
   NorthStarRoute: typeof NorthStarRoute
   SprintRoute: typeof SprintRoute
+  ThankYouRoute: typeof ThankYouRoute
+  VipAcceleratorRoute: typeof VipAcceleratorRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +138,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SprintRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/thank-you': {
+      id: '/thank-you'
+      path: '/thank-you'
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vip-accelerator': {
+      id: '/vip-accelerator'
+      path: '/vip-accelerator'
+      fullPath: '/vip-accelerator'
+      preLoaderRoute: typeof VipAcceleratorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +160,8 @@ const rootRouteChildren: RootRouteChildren = {
   GrowthPortalRoute: GrowthPortalRoute,
   NorthStarRoute: NorthStarRoute,
   SprintRoute: SprintRoute,
+  ThankYouRoute: ThankYouRoute,
+  VipAcceleratorRoute: VipAcceleratorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
