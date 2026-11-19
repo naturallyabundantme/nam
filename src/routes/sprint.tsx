@@ -357,11 +357,6 @@ function Guarantee() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm text-primary-foreground/80">
-              Do the work and you'll have a breakthrough worth a testimonial. Don't, and the deposit
-              funds the work of acquiring the people who do — which is exactly what keeps the cohort
-              honest.
-            </p>
           </div>
         </div>
       </div>
