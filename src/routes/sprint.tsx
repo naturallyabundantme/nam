@@ -13,7 +13,6 @@ import {
   Star,
   Target,
   X,
-  Zap,
 } from "lucide-react";
 
 import { PaymentCheckoutBlock } from "@/integrations/payments";
@@ -216,12 +215,6 @@ function Offer() {
       title: "The earn-it-back guarantee",
       desc: "Show up to every call, complete every worksheet, run the daily tracker — and hit your 6-week milestone — and you earn your deposit back. Do the work, win it back.",
     },
-    {
-      icon: Zap,
-      tag: "Lever 03",
-      title: "The VIP Accelerator bump",
-      desc: "At enrollment, add two private 1:1 breakthrough sessions to go deeper, faster — the point-of-sale upgrade for people who want the fast lane.",
-    },
   ];
   return (
     <section className="border-b border-border/60">
@@ -229,7 +222,7 @@ function Offer() {
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-medium uppercase tracking-wide text-primary">How it's built</p>
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Three levers, one offer designed to actually get you there
+            Two levers, one offer designed to actually get you there
           </h2>
           <p className="mt-3 text-muted-foreground">
             The Sprint isn't a course you buy and forget. It's a money model engineered around
