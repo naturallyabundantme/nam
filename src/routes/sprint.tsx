@@ -214,7 +214,7 @@ function Offer() {
       icon: ShieldCheck,
       tag: "Lever 02",
       title: "The earn-it-back guarantee",
-      desc: "Show up to every call, complete every worksheet, run the daily tracker — and hit your 6-week milestone — and you earn your deposit back. Do the work, win it back.",
+      desc: "Show up to every call, complete every worksheet, run the daily tracker — and hit your 6-week milestone — and you earn your full tuition back as credit toward what comes next. Do the work, win it back.",
     },
   ];
   return (
@@ -284,7 +284,7 @@ function Inside() {
     {
       n: "06",
       title: "Make it stick — and earn it back",
-      desc: "Prove the milestone, collect your deposit back, and decide what's next. You leave with a skill that's yours for life, not another to-do list.",
+      desc: "Prove the milestone and earn your full tuition back as credit toward what comes next. You leave with a skill that's yours for life, not another to-do list.",
     },
   ];
   return (
@@ -338,12 +338,13 @@ function Guarantee() {
               The earn-it-back guarantee
             </div>
             <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-              Do the work, earn your deposit back
+              Do the work, earn your tuition back
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
               Your deposit is an investment in doing the work. Life coaching outcomes can feel
               subjective, so we tie the guarantee to measurable execution — not a vibe. Meet every
-              one of these and you get your deposit returned in full, in cash:
+              one of these and you earn your full tuition back as credit toward what comes next — so
+              these six weeks end up costing you nothing:
             </p>
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
               {rules.map((r) => (
@@ -393,8 +394,8 @@ function Enroll() {
           />
         </div>
         <p className="mx-auto mt-6 max-w-xl text-center text-xs text-muted-foreground">
-          Options appear here once the Sprint product is added in More → Payments. Name and email
-          are required to enroll; the rest is up to you.
+          Your deposit is your skin in the game. Complete your details to claim your spot in the
+          cohort — we'll be in touch with your onboarding and first call time.
         </p>
       </div>
     </section>
