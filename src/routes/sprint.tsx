@@ -7,6 +7,7 @@ import {
   Flame,
   Leaf,
   Menu,
+  Quote,
   ShieldCheck,
   Sparkles,
   Star,
@@ -417,25 +418,90 @@ function Enroll() {
 }
 
 function Review() {
+  const reishaVideo =
+    "https://storage.googleapis.com/msgsndr/uDrkCUWr9CIY1iBpi0Qc/media/66878447c12f954816af8d2d.mp4";
+  const reishaPoster =
+    "https://vibe.filesafe.space/1794181158723949434/assets/a3a6780f-00d8-427d-9d5b-49bc8cceabae.png";
   return (
     <section className="border-b border-border/60">
-      <div className="mx-auto max-w-3xl px-5 py-16 text-center sm:px-8 sm:py-24">
-        <figure className="rounded-3xl border border-border bg-card p-8 shadow-soft sm:p-12">
-          <div className="flex items-center justify-center gap-1" aria-label="5 out of 5 stars">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-5 w-5 fill-petal text-petal" />
-            ))}
+      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-sm font-medium uppercase tracking-wide text-primary">Real results</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            People who came in stuck left with their life back
+          </h2>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {/* Reisha — video testimonial */}
+          <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-soft">
+            <div className="aspect-video w-full bg-foreground/5">
+              <video
+                src={reishaVideo}
+                poster={reishaPoster}
+                controls
+                playsInline
+                preload="none"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="flex items-center gap-3 p-5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-petal font-display text-sm font-semibold text-primary-foreground">
+                R
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-foreground">Reisha Terene</p>
+                <p className="text-xs text-muted-foreground">Sprint graduate</p>
+              </div>
+            </div>
           </div>
-          <blockquote className="mt-6">
-            <p className="font-display text-xl font-medium leading-relaxed text-foreground sm:text-2xl">
-              &ldquo;Beautiful little taste of the quality heartfelt work that Kushner does. Even in
-              a short time I was helped gain clarity and perspective and felt so heard. Very
-              grateful for such an experience.&rdquo;
+          {/* Cheyne — star testimonial */}
+          <figure className="flex flex-col justify-between rounded-3xl border border-border bg-card p-8 shadow-soft sm:p-10">
+            <div>
+              <div className="flex items-center gap-1" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-petal text-petal" />
+                ))}
+              </div>
+              <blockquote className="mt-5">
+                <p className="font-display text-lg font-medium leading-relaxed text-foreground">
+                  &ldquo;Beautiful little taste of the quality heartfelt work that Kushner does.
+                  Even in a short time I was helped gain clarity and perspective and felt so heard.
+                  Very grateful for such an experience.&rdquo;
+                </p>
+              </blockquote>
+            </div>
+            <figcaption className="mt-6 text-sm text-muted-foreground">
+              <span className="font-display text-base font-semibold text-foreground">
+                Cheyne Kilburn
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+        {/* Reisha — written letter */}
+        <figure className="mt-6 rounded-3xl border border-primary/20 bg-blush/40 p-8 shadow-soft sm:p-10">
+          <Quote className="h-8 w-8 text-primary/40" />
+          <blockquote className="mt-4 max-w-3xl space-y-4 text-base leading-relaxed text-foreground/90 sm:text-lg">
+            <p>
+              Hi Josh, when we first started these sessions I was still very much caught up in the
+              reactiveness with my ex-husband &amp; our property settlement (also other
+              relationships to a smaller degree). Over these few weeks I've come to a different
+              level of awareness where I accept that I am 100% in control of how I allow events,
+              comments, external factors &amp; internal fear-based thinking create my
+              reality/experience. I have a new respect for this world &amp; the life that I have
+              &amp; regard it more as a gift than a realm that I really didn't want to be in or a
+              part of.
+            </p>
+            <p>
+              Thanks to you Josh &amp; your willingness to listen without judgement &amp; grounding
+              through simple strategies &amp; ways of thinking that have assisted me in getting to
+              the place that I am. I'm still learning but am excited about that. My son sees the
+              change in me &amp; I'm more of an inspiration to him now than ever before, so for that
+              I'm truly grateful &amp; feel really blessed.
             </p>
           </blockquote>
           <figcaption className="mt-6 text-sm text-muted-foreground">
             <span className="font-display text-base font-semibold text-foreground">
-              Cheyne Kilburn
+              Much love, Reish xo
             </span>
           </figcaption>
         </figure>
