@@ -323,7 +323,7 @@ function Guarantee() {
     "Attend 100% of the weekly calls",
     "Complete all assigned worksheets",
     "Run the daily habit tracker every day",
-    "No goal required — doing the program is the bar",
+    "No better time to Invest in yourself",
   ];
   return (
     <section className="border-b border-border/60">
