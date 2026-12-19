@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand-logo";
-import { WaitlistForm } from "@/components/waitlist-form";
+import { WaitlistEmbed } from "@/components/waitlist-embed";
 
 export const Route = createFileRoute("/sprint")({
   head: () => ({
@@ -408,8 +408,8 @@ function Waitlist() {
           </p>
         </div>
 
-        <div className="mx-auto mt-10 max-w-md">
-          <WaitlistForm />
+        <div className="mx-auto mt-10 max-w-xl">
+          <WaitlistEmbed />
         </div>
 
         <p className="mx-auto mt-6 max-w-xl text-center text-xs text-muted-foreground">
