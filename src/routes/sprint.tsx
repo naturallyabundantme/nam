@@ -319,7 +319,7 @@ function Inside() {
 function Guarantee() {
   const rules = [
     "Attend 100% of the weekly calls",
-    "Complete all six weekly implementation worksheets",
+    "Complete all assigned worksheets",
     "Run the daily habit tracker every day",
     "Hit your defined 6-week milestone",
   ];
