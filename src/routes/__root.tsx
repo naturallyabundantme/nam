@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
+import { NATURALLY_ABUNDANT_LOGO_URL } from "../components/brand-logo";
 import { reportVibeError } from "../lib/vibe-error-reporting";
 
 function NotFoundComponent() {
@@ -101,12 +102,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       {
         rel: "icon",
-        type: "image/svg+xml",
-        href: "/favicon.svg",
+        type: "image/webp",
+        href: NATURALLY_ABUNDANT_LOGO_URL,
       },
       {
         rel: "apple-touch-icon",
-        href: "/favicon.svg",
+        href: NATURALLY_ABUNDANT_LOGO_URL,
       },
       {
         rel: "preconnect",
