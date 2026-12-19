@@ -18,7 +18,7 @@ import { AuditQuiz } from "@/components/audit/audit-quiz";
 import { BrandLogo, BrandLogoBadge } from "@/components/brand-logo";
 
 const HERO_IMAGE =
-  "https://vibe.filesafe.space/1794181158723949434/assets/6a969a7c-bbae-48c7-bc42-559f1b325514.png";
+  "https://vibe.filesafe.space/1794181158723949434/assets/7164d19f-77ea-4517-8ac3-2ed4c0a84487.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -179,7 +179,7 @@ function Hero() {
           />
           <img
             src={HERO_IMAGE}
-            alt="Founder of Naturally Abundant Me sitting beneath blossoming cherry trees as petals drift through warm light"
+            alt="Woman standing on a quiet beach at golden-hour sunset, warm rose light over the ocean"
             className="relative w-full rounded-3xl border border-border object-cover shadow-soft"
             loading="eager"
           />
@@ -213,7 +213,7 @@ function HowItWorks() {
         <div className="max-w-2xl">
           <p className="text-sm font-medium uppercase tracking-wide text-primary">How it works</p>
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            #3 steps - stuck to a clear way through
+            Three steps - stuck to clear way through
           </h2>
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
