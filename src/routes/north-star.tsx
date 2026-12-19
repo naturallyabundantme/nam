@@ -53,7 +53,7 @@ function NorthStarPage() {
 function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="on-dark sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-5 py-4 sm:gap-3 sm:px-8">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-petal text-primary-foreground shadow-glow">
@@ -121,7 +121,7 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-border/60">
+    <section className="on-dark relative overflow-hidden border-b border-border/60">
       <div className="absolute inset-0 bg-hero" aria-hidden="true" />
       <div className="relative mx-auto max-w-5xl px-5 py-16 text-center sm:px-8 sm:py-24">
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">

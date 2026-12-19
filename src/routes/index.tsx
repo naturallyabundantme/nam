@@ -62,7 +62,7 @@ function Index() {
 function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="on-dark sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-petal text-primary-foreground shadow-glow">
@@ -141,7 +141,7 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="on-dark relative overflow-hidden">
       <div className="absolute inset-0 bg-hero" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-2 md:py-28">
         <div>
@@ -149,7 +149,7 @@ function Hero() {
             <Sparkles className="h-3.5 w-3.5 text-primary" />
             Free · 8 questions · 2 minutes
           </div>
-          <h1 className="mt-5 text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
+          <h1 className="mt-5 text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl xl:text-6xl">
             Which relationship is{" "}
             <span className="bg-petal bg-clip-text text-transparent">holding you back?</span>
           </h1>

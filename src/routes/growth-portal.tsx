@@ -202,7 +202,7 @@ function GrowthPortalPage() {
 function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="on-dark sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 py-4 sm:gap-3 sm:px-8">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-petal text-primary-foreground shadow-glow">
@@ -266,7 +266,7 @@ function Header() {
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden">
+    <section className="on-dark relative overflow-hidden">
       <div className="absolute inset-0 bg-hero" aria-hidden="true" />
       <div className="relative mx-auto max-w-4xl px-5 py-16 text-center sm:px-8 sm:py-24">
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
@@ -479,7 +479,7 @@ function Access() {
   return (
     <section id="access" className="scroll-mt-20">
       <div className="mx-auto max-w-3xl px-5 py-16 text-center sm:px-8 sm:py-24">
-        <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-soft sm:p-12">
+        <div className="on-dark relative overflow-hidden rounded-3xl border border-border bg-card p-8 shadow-soft sm:p-12">
           <div className="absolute inset-0 bg-hero opacity-60" aria-hidden="true" />
           <div className="relative">
             <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-petal text-primary-foreground shadow-glow">
