@@ -187,3 +187,33 @@
     font-weight: 600;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * ONE CONTENT GRID
+ *
+ * Every page shares a single content width so the logo, hero, cards and footer
+ * line up on the same left/right edges as you move between pages. Before this,
+ * headers were max-w-6xl on the home page, max-w-5xl on Sprint / North Star /
+ * Playbook and max-w-3xl on the VIP + thank-you pages, so the whole layout
+ * jumped sideways on navigation.
+ *
+ * Narrow reading blocks (quiz, waitlist, calendar, closing CTA) keep their
+ * tighter max-w-3xl measure, but stay centred on this same axis.
+ *
+ * These rules are intentionally unlayered: unlayered CSS outranks Tailwind's
+ * layered utilities, so they win without !important and without touching the
+ * markup on each page.
+ * ------------------------------------------------------------------------- */
+:root {
+  --page-max: 72rem; /* 1152px — the widest page container (max-w-6xl) */
+}
+
+header > div.mx-auto,
+footer > div.mx-auto,
+section > div.mx-auto:not([class*="max-w-3xl"]),
+div.mx-auto[class*="max-w-4xl"],
+div.mx-auto[class*="max-w-5xl"],
+div.mx-auto[class*="max-w-6xl"] {
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
