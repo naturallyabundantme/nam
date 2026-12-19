@@ -67,7 +67,7 @@ const included = [
   {
     icon: ShieldCheck,
     title: "Earn-it-back guarantee",
-    desc: "Do 100% of the work and you earn your full tuition back as credit toward what comes next.",
+    desc: "Complete the program and your full $600 deposit rolls forward as credit toward what comes next — goal hit or not.",
   },
 ];
 
@@ -123,7 +123,7 @@ const weeks = [
   {
     n: "06",
     title: "Make it stick — earn it back",
-    desc: "Prove the milestone and earn your full tuition back as credit toward what comes next. You leave with a skill that's yours for life.",
+    desc: "Complete the program and your full $600 rolls forward as credit toward what comes next — no goal required. You leave with a skill that's yours for life.",
   },
 ];
 
@@ -377,11 +377,11 @@ function Guarantee() {
             What you commit to — and what you earn
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Your deposit isn't a fee — it's an investment in showing up. The guarantee ties your
-            reward to measurable execution, not a feeling. Do all five of these and you earn your
-            full tuition back as credit toward what comes next — so these six weeks cost you
-            nothing. Miss one, and the deposit funds the cohort. The only way to lose is not doing
-            the work.
+            Your $600 deposit isn't a fee — it's an investment in showing up. The guarantee ties
+            your reward to execution, not to a goal or a feeling: do all five of these and your full
+            $600 rolls forward as credit toward what comes next — so these six weeks cost you
+            nothing, whether or not you hit your milestone. Miss one, and the deposit funds the
+            cohort. The only way to lose is not doing the work.
           </p>
         </div>
 
@@ -417,14 +417,14 @@ function Guarantee() {
                 What you earn
               </h3>
               <p className="mt-3 text-base leading-relaxed text-primary-foreground/85">
-                Meet all five commitments and you earn your full tuition back — applied as 100%
-                credit toward the program that comes next. These six weeks end up costing you
-                nothing.
+                Meet all five commitments and your full $600 rolls forward — applied as 100% credit
+                toward the program that comes next. Goal hit or not. These six weeks end up costing
+                you nothing.
               </p>
               <ul className="mt-6 space-y-2.5">
                 <li className="flex items-start gap-2.5 text-sm font-medium">
                   <Check className="mt-0.5 h-4 w-4 flex-none" />
-                  Your full deposit returned as tuition credit
+                  Your full $600 deposit rolled forward as tuition credit
                 </li>
                 <li className="flex items-start gap-2.5 text-sm font-medium">
                   <Check className="mt-0.5 h-4 w-4 flex-none" />A skill that's yours for life, not
@@ -459,14 +459,14 @@ function Investment() {
   const options = [
     {
       tag: "Pay in full",
-      price: "$1,500",
-      note: "One-time deposit · most action-takers choose this",
+      price: "$600",
+      note: "One-time deposit · rolls forward in full when you complete",
       featured: true,
     },
     {
       tag: "Two payments",
-      price: "$850 × 2",
-      note: "Split the deposit across two payments",
+      price: "$300 × 2",
+      note: "Split the $600 deposit across two payments",
       featured: false,
     },
   ];
@@ -480,7 +480,8 @@ function Investment() {
           </h2>
           <p className="mt-3 text-muted-foreground">
             The deposit is what turns “I should” into “I'm doing it.” Pay it once and focus on the
-            work — or split it across two payments.
+            work — or split it across two payments. Complete the program and the full $600 rolls
+            forward, so the Sprint is free for anyone serious about it.
           </p>
         </div>
 

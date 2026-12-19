@@ -25,7 +25,7 @@ export const Route = createFileRoute("/sprint")({
       {
         name: "description",
         content:
-          "A 6-week intensive that turns overwhelm into momentum. Put skin in the game, do the work, earn your deposit back — then roll it into the full program when you're ready.",
+          "A 6-week intensive that turns overwhelm into momentum. A $600 deposit, fully rolled forward into your next transformation when you complete the program — goal hit or not.",
       },
       {
         property: "og:title",
@@ -53,6 +53,7 @@ function SprintPage() {
         <Offer />
         <Inside />
         <Guarantee />
+        <Investment />
         <Waitlist />
         <Review />
         <FinalCta />
@@ -142,9 +143,10 @@ function Hero() {
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
           You weren't born knowing how to use your mind any more than your body — both take
           practice. The 6-Week Sprint is the intensive that gives you the one skill that moves
-          everything. Your deposit isn't a fee — it's an investment in showing up, and the guarantee
-          rewards you for doing the work. The next cohort is filling now — join the waitlist and
-          we'll reach out with the details.
+          everything. It's $600 to join, and when you complete the program that full $600 rolls
+          forward into your next transformation — so for anyone serious about doing the work, these
+          six weeks end up costing you nothing. The next cohort is filling now — join the waitlist
+          and we'll reach out with the details.
         </p>
         <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <a
@@ -170,7 +172,7 @@ function Hero() {
           </span>
           <span className="flex items-center gap-1.5">
             <Target className="h-4 w-4 text-primary" />
-            One measurable 6-week milestone
+            $600 deposit, rolled forward in full
           </span>
         </div>
       </div>
@@ -209,7 +211,7 @@ function Offer() {
       icon: ShieldCheck,
       tag: "Lever 02",
       title: "Earn-it-back guarantee",
-      desc: "Show up to every call, complete every worksheet, run the daily tracker — and hit your 6-week milestone — and you earn your full tuition back as credit toward what comes next. Do the work, win it back.",
+      desc: "Show up to every call, complete every worksheet, run the daily tracker — and your full $600 deposit rolls forward as credit into your next transformation. You don't have to hit the goal. You just have to do the program.",
     },
   ];
   return (
@@ -279,7 +281,7 @@ function Inside() {
     {
       n: "06",
       title: "Make it stick — earn it back",
-      desc: "Prove the milestone and earn your full tuition back as credit toward what comes next. You leave with a skill that's yours for life, not another to-do list.",
+      desc: "Complete the program and your full $600 rolls forward as credit toward what comes next — goal hit or not. You leave with a skill that's yours for life, not another to-do list.",
     },
   ];
   return (
@@ -321,7 +323,7 @@ function Guarantee() {
     "Attend 100% of the weekly calls",
     "Complete all assigned worksheets",
     "Run the daily habit tracker every day",
-    "Hit your defined 6-week milestone",
+    "No goal required — doing the program is the bar",
   ];
   return (
     <section className="border-b border-border/60">
@@ -336,10 +338,11 @@ function Guarantee() {
               Do the work, earn tuition back
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
-              Your deposit is an investment in doing the work. Life coaching outcomes can feel
-              subjective, so we tie the guarantee to measurable execution — not a vibe. Meet every
-              one of these and you earn your full tuition back as credit toward what comes next — so
-              these six weeks end up costing you nothing:
+              Your $600 deposit is an investment in doing the work. Life coaching outcomes can feel
+              subjective, so the guarantee isn't tied to a goal or a feeling — it's tied to
+              execution. Complete the program and your full $600 rolls forward as credit toward your
+              next transformation, whether or not you hit your milestone. Do the work and these six
+              weeks cost you nothing:
             </p>
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
               {rules.map((r) => (
@@ -353,6 +356,37 @@ function Guarantee() {
               ))}
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Investment() {
+  return (
+    <section className="border-b border-border/60">
+      <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+        <div className="rounded-3xl border border-primary bg-card p-8 text-center shadow-glow sm:p-10">
+          <p className="text-sm font-medium uppercase tracking-wide text-primary">The investment</p>
+          <p className="mt-3 font-display text-5xl font-semibold tracking-tight text-foreground">
+            $600
+          </p>
+          <p className="mt-2 text-sm font-semibold text-primary">
+            Rolled forward in full when you complete the program
+          </p>
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
+            One deposit to join the cohort. Complete the six weeks — every call, every worksheet,
+            the daily tracker — and your full $600 rolls forward as credit into your next
+            transformation. You don't have to hit the goal. You just have to do the program. For
+            anyone serious about transforming their relationships, the Sprint is free.
+          </p>
+          <a
+            href="#waitlist"
+            className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-medium text-primary-foreground shadow-soft transition-all hover:shadow-glow"
+          >
+            <Flame className="h-4 w-4" />
+            Join the waitlist
+          </a>
         </div>
       </div>
     </section>
