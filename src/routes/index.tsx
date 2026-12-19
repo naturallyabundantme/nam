@@ -213,7 +213,7 @@ function HowItWorks() {
         <div className="max-w-2xl">
           <p className="text-sm font-medium uppercase tracking-wide text-primary">How it works</p>
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Three steps from stuck to a clear way through
+            #3 steps - stuck to a clear way through
           </h2>
         </div>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
