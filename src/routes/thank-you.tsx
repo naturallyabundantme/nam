@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Check, Leaf, Sparkles } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { readCheckoutOrder, type CheckoutOrder } from "@/integrations/payments";
 
 function formatMoney(amount: number, currency: string) {
@@ -51,14 +52,7 @@ function ThankYouPage() {
     <div className="min-h-screen bg-background">
       <header className="on-dark sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-5 py-4 sm:px-8">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-petal text-primary-foreground shadow-glow">
-              <Leaf className="h-5 w-5" />
-            </span>
-            <span className="whitespace-nowrap font-display text-sm font-semibold tracking-tight text-foreground sm:text-lg">
-              Naturally Abundant Me
-            </span>
-          </div>
+          <BrandLogo />
           <Link
             to="/"
             className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-blossom/40"
@@ -135,14 +129,7 @@ function ThankYouPage() {
 
       <footer className="border-t border-border/60 bg-foreground text-background">
         <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-petal text-primary-foreground">
-              <Leaf className="h-5 w-5" />
-            </span>
-            <span className="font-display text-lg font-semibold tracking-tight">
-              Naturally Abundant Me
-            </span>
-          </div>
+          <BrandLogo textClassName="text-background" />
           <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-background/10 pt-6 text-xs text-background/50 sm:flex-row sm:items-center">
             <p>© {new Date().getFullYear()} Growth Monster.</p>
             <p>Naturally Abundant Me is a service offered by Growth Monster.</p>

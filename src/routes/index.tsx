@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import { AuditQuiz } from "@/components/audit/audit-quiz";
+import { BrandLogo, BrandLogoBadge } from "@/components/brand-logo";
 
 const HERO_IMAGE =
   "https://vibe.filesafe.space/1794181158723949434/assets/6a969a7c-bbae-48c7-bc42-559f1b325514.png";
@@ -64,14 +65,7 @@ function Header() {
   return (
     <header className="on-dark sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-petal text-primary-foreground shadow-glow">
-            <Leaf className="h-5 w-5" />
-          </span>
-          <span className="font-display text-base font-semibold tracking-tight text-foreground sm:text-lg">
-            Naturally Abundant Me
-          </span>
-        </div>
+        <BrandLogo />
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
             to="/sprint"
@@ -379,14 +373,7 @@ function Footer() {
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
         <div className="grid gap-10 md:grid-cols-2">
           <div>
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-petal text-primary-foreground">
-                <Leaf className="h-5 w-5" />
-              </span>
-              <span className="font-display text-lg font-semibold tracking-tight">
-                Naturally Abundant Me
-              </span>
-            </div>
+            <BrandLogo textClassName="text-background" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-background/70">
               Growth pathways for the relationships that shape everything — starting with the one
               you have with yourself.

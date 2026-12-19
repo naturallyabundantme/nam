@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 
+import { BrandLogo } from "@/components/brand-logo";
 import { PaymentCheckoutBlock, getCatalogProduct } from "@/integrations/payments";
 
 /** Internal product id for the 6-Week Sprint, configured in Payments. */
@@ -71,14 +72,7 @@ function Header() {
   return (
     <header className="on-dark sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-5 py-4 sm:gap-3 sm:px-8">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-petal text-primary-foreground shadow-glow">
-            <Leaf className="h-5 w-5" />
-          </span>
-          <span className="whitespace-nowrap font-display text-sm font-semibold tracking-tight text-foreground sm:text-lg">
-            Naturally Abundant Me
-          </span>
-        </div>
+        <BrandLogo />
         <div className="flex flex-none items-center gap-2">
           <a
             href="#enroll"
@@ -611,14 +605,7 @@ function Footer() {
   return (
     <footer className="border-t border-border/60 bg-foreground text-background">
       <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-petal text-primary-foreground">
-            <Leaf className="h-5 w-5" />
-          </span>
-          <span className="font-display text-lg font-semibold tracking-tight">
-            Naturally Abundant Me
-          </span>
-        </div>
+        <BrandLogo textClassName="text-background" />
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <Link to="/" className="text-background/80 transition-colors hover:text-background">
             Relationship audit

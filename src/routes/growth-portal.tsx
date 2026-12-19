@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { BrandLogo } from "@/components/brand-logo";
+
 export const Route = createFileRoute("/growth-portal")({
   head: () => ({
     meta: [
@@ -204,14 +206,7 @@ function Header() {
   return (
     <header className="on-dark sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 py-4 sm:gap-3 sm:px-8">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-petal text-primary-foreground shadow-glow">
-            <Leaf className="h-5 w-5" />
-          </span>
-          <span className="whitespace-nowrap font-display text-sm font-semibold tracking-tight text-foreground sm:text-lg">
-            Naturally Abundant Me
-          </span>
-        </div>
+        <BrandLogo />
         <div className="flex flex-none items-center gap-2">
           <a
             href="#access"
@@ -549,14 +544,7 @@ function Footer() {
   return (
     <footer className="border-t border-border/60 bg-foreground text-background">
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-petal text-primary-foreground">
-            <Leaf className="h-5 w-5" />
-          </span>
-          <span className="font-display text-lg font-semibold tracking-tight">
-            Naturally Abundant Me
-          </span>
-        </div>
+        <BrandLogo textClassName="text-background" />
         <p className="mt-4 max-w-md text-sm leading-relaxed text-background/70">
           Growth pathways for the relationships that shape everything — starting with the one you
           have with yourself.
