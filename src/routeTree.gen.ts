@@ -16,6 +16,7 @@ import { Route as PlaybookRouteImport } from './routes/playbook'
 import { Route as SprintRouteImport } from './routes/sprint'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as VipAcceleratorRouteImport } from './routes/vip-accelerator'
+import { Route as WaitlistConfirmedRouteImport } from './routes/waitlist-confirmed'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const VipAcceleratorRoute = VipAcceleratorRouteImport.update({
   path: '/vip-accelerator',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WaitlistConfirmedRoute = WaitlistConfirmedRouteImport.update({
+  id: '/waitlist-confirmed',
+  path: '/waitlist-confirmed',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/sprint': typeof SprintRoute
   '/thank-you': typeof ThankYouRoute
   '/vip-accelerator': typeof VipAcceleratorRoute
+  '/waitlist-confirmed': typeof WaitlistConfirmedRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/sprint': typeof SprintRoute
   '/thank-you': typeof ThankYouRoute
   '/vip-accelerator': typeof VipAcceleratorRoute
+  '/waitlist-confirmed': typeof WaitlistConfirmedRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/sprint': typeof SprintRoute
   '/thank-you': typeof ThankYouRoute
   '/vip-accelerator': typeof VipAcceleratorRoute
+  '/waitlist-confirmed': typeof WaitlistConfirmedRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/sprint'
     | '/thank-you'
     | '/vip-accelerator'
+    | '/waitlist-confirmed'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/sprint'
     | '/thank-you'
     | '/vip-accelerator'
+    | '/waitlist-confirmed'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/sprint'
     | '/thank-you'
     | '/vip-accelerator'
+    | '/waitlist-confirmed'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   SprintRoute: typeof SprintRoute
   ThankYouRoute: typeof ThankYouRoute
   VipAcceleratorRoute: typeof VipAcceleratorRoute
+  WaitlistConfirmedRoute: typeof WaitlistConfirmedRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VipAcceleratorRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/waitlist-confirmed': {
+      id: '/waitlist-confirmed'
+      path: '/waitlist-confirmed'
+      fullPath: '/waitlist-confirmed'
+      preLoaderRoute: typeof WaitlistConfirmedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   SprintRoute: SprintRoute,
   ThankYouRoute: ThankYouRoute,
   VipAcceleratorRoute: VipAcceleratorRoute,
+  WaitlistConfirmedRoute: WaitlistConfirmedRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

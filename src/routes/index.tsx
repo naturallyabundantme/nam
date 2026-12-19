@@ -18,7 +18,7 @@ import { AuditQuiz } from "@/components/audit/audit-quiz";
 import { BrandLogo, BrandLogoBadge } from "@/components/brand-logo";
 
 const HERO_IMAGE =
-  "https://vibe.filesafe.space/1794181158723949434/assets/7164d19f-77ea-4517-8ac3-2ed4c0a84487.png";
+  "https://vibe.filesafe.space/1794181158723949434/attachments/769438f0-7c19-44ba-b274-6594d5101fe7.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -179,7 +179,7 @@ function Hero() {
           />
           <img
             src={HERO_IMAGE}
-            alt="Woman standing on a quiet beach at golden-hour sunset, warm rose light over the ocean"
+            alt="Smiling couple together on a warm golden-hour sunset beach"
             className="relative w-full rounded-3xl border border-border object-cover shadow-soft"
             loading="eager"
           />
