@@ -333,7 +333,7 @@ function Guarantee() {
               Earn-it-back guarantee
             </div>
             <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-              Do the work, earn your tuition back
+              Do the work, earn tuition back
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
               Your deposit is an investment in doing the work. Life coaching outcomes can feel
