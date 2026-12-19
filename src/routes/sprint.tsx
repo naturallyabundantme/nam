@@ -1,12 +1,11 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
   Flame,
   Leaf,
-  Loader2,
   Menu,
   Quote,
   ShieldCheck,
@@ -17,11 +16,7 @@ import {
 } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand-logo";
-import { PaymentCheckoutBlock, getCatalogProduct } from "@/integrations/payments";
-
-/** Internal product id for the 6-Week Sprint, configured in Payments. */
-const SPRINT_PRODUCT_ID = "6afe756baae9def6dda0f20d";
-const SELECTION_KEY = "vibe.checkout.selection.v1";
+import { WaitlistForm } from "@/components/waitlist-form";
 
 export const Route = createFileRoute("/sprint")({
   head: () => ({
@@ -58,7 +53,7 @@ function SprintPage() {
         <Offer />
         <Inside />
         <Guarantee />
-        <Enroll />
+        <Waitlist />
         <Review />
         <FinalCta />
       </main>
@@ -75,13 +70,13 @@ function Header() {
         <BrandLogo />
         <div className="flex flex-none items-center gap-2">
           <a
-            href="#enroll"
-            aria-label="Start the sprint"
-            title="Start the sprint"
+            href="#waitlist"
+            aria-label="Join the waitlist"
+            title="Join the waitlist"
             className="hidden items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-soft transition-all hover:shadow-glow sm:inline-flex"
           >
             <Flame className="h-4 w-4" />
-            Start the sprint
+            Join the waitlist
           </a>
           <Link
             to="/"
@@ -107,12 +102,12 @@ function Header() {
         <div className="border-t border-border/60 bg-background/95 backdrop-blur-md sm:hidden">
           <div className="mx-auto max-w-5xl space-y-2 px-5 py-4">
             <a
-              href="#enroll"
+              href="#waitlist"
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-medium text-primary-foreground transition-all hover:shadow-glow"
             >
               <Flame className="h-4 w-4" />
-              Start the sprint
+              Join the waitlist
             </a>
             <Link
               to="/"
@@ -136,7 +131,7 @@ function Hero() {
       <div className="relative mx-auto max-w-5xl px-5 py-16 text-center sm:px-8 sm:py-24">
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
           <Flame className="h-3.5 w-3.5 text-primary" />
-          6-Week Sprint · Limited cohort
+          6-Week Sprint · Waitlist open
         </div>
         <h1 className="mx-auto mt-6 max-w-3xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
           Stop trying to fix everything.{" "}
@@ -148,15 +143,16 @@ function Hero() {
           You weren't born knowing how to use your mind any more than your body — both take
           practice. The 6-Week Sprint is the intensive that gives you the one skill that moves
           everything. Your deposit isn't a fee — it's an investment in showing up, and the guarantee
-          rewards you for doing the work.
+          rewards you for doing the work. The next cohort is filling now — join the waitlist and
+          we'll reach out with the details.
         </p>
         <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <a
-            href="#enroll"
+            href="#waitlist"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-medium text-primary-foreground shadow-soft transition-all hover:shadow-glow"
           >
             <Flame className="h-4 w-4" />
-            Claim your spot
+            Join the waitlist
             <ArrowRight className="h-4 w-4" />
           </a>
           <Link
@@ -363,112 +359,27 @@ function Guarantee() {
   );
 }
 
-function Enroll() {
-  const navigate = useNavigate();
-  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [product, setProduct] = useState<{
-    name: string;
-    price: number;
-    currency: string;
-  } | null>(null);
-
-  // Load the Sprint product from the catalog and pre-select its price so the
-  // checkout form sells only this product (not every configured product).
-  useEffect(() => {
-    let cancelled = false;
-    void getCatalogProduct(SPRINT_PRODUCT_ID)
-      .then((p) => {
-        if (cancelled) return;
-        const price = p.prices.find((pr) => !pr.sold_out) ?? p.prices[0];
-        if (!price) {
-          setStatus("error");
-          setErrorMsg("This offer isn't available right now. Please check back shortly.");
-          return;
-        }
-        try {
-          window.localStorage.setItem(
-            SELECTION_KEY,
-            JSON.stringify({ items: [{ priceId: price.id, quantity: 1 }] }),
-          );
-        } catch {
-          // localStorage may be unavailable (private mode); the block still
-          // reads its own fallback, so we continue.
-        }
-        setProduct({ name: p.name, price: price.amount, currency: price.currency ?? "USD" });
-        setStatus("ready");
-      })
-      .catch((err: unknown) => {
-        if (cancelled) return;
-        setStatus("error");
-        setErrorMsg(
-          err instanceof Error
-            ? "We couldn't load the checkout. Please refresh or try again."
-            : "We couldn't load the checkout. Please refresh or try again.",
-        );
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const fmt = (amount: number, currency: string) =>
-    new Intl.NumberFormat(undefined, { style: "currency", currency }).format(amount);
-
+function Waitlist() {
   return (
-    <section id="enroll" className="scroll-mt-20 border-b border-border/60 bg-blush/30">
+    <section id="waitlist" className="scroll-mt-20 border-b border-border/60 bg-blush/30">
       <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-medium uppercase tracking-wide text-primary">Enroll now</p>
+          <p className="text-sm font-medium uppercase tracking-wide text-primary">Waitlist open</p>
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Claim your spot in the 6-Week Sprint
+            Join the waitlist for the next cohort
           </h2>
           <p className="mt-3 text-muted-foreground">
-            Six focused weeks. One clear transformation. Your deposit is skin in the game — and the
-            earn-it-back guarantee rewards the work. Complete the form below to enroll.
+            We open the Sprint to a small cohort at a time. Add your details and we'll reach out
+            personally with the dates, what's involved, and how to claim your spot.
           </p>
         </div>
 
-        <div className="mx-auto mt-8 max-w-md rounded-2xl border border-border bg-card p-5 shadow-soft">
-          <div className="flex items-center justify-between gap-4">
-            <div className="min-w-0">
-              <p className="font-display text-base font-semibold text-foreground">
-                {product?.name ?? "6-Week Sprint"}
-              </p>
-              <p className="text-xs text-muted-foreground">One-time deposit · Cohort enrollment</p>
-            </div>
-            {product && (
-              <p className="font-display text-xl font-semibold text-foreground">
-                {fmt(product.price, product.currency)}
-              </p>
-            )}
-          </div>
+        <div className="mx-auto mt-10 max-w-md">
+          <WaitlistForm />
         </div>
 
-        <div className="mt-8 w-full">
-          {status === "loading" && (
-            <div className="flex items-center justify-center gap-2 rounded-2xl border border-border bg-card p-10 text-sm text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Loading your order form…
-            </div>
-          )}
-          {status === "error" && (
-            <div className="rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-center text-sm text-destructive">
-              {errorMsg}
-            </div>
-          )}
-          {status === "ready" && (
-            <PaymentCheckoutBlock
-              layout="two-step"
-              fields={{ phone: "optional" }}
-              upsellPath="/vip-accelerator"
-              onSuccess={() => navigate({ to: "/thank-you" })}
-            />
-          )}
-        </div>
         <p className="mx-auto mt-6 max-w-xl text-center text-xs text-muted-foreground">
-          Your deposit is your skin in the game. Complete your details to claim your spot in the
-          cohort — we'll be in touch with your onboarding and first call time.
+          Joining the waitlist is free — no payment now, and no obligation to enroll.
         </p>
       </div>
     </section>
@@ -582,11 +493,11 @@ function FinalCta() {
         </p>
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <a
-            href="#enroll"
+            href="#waitlist"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-base font-medium text-primary-foreground shadow-soft transition-all hover:shadow-glow"
           >
             <Flame className="h-4 w-4" />
-            Claim your spot
+            Join the waitlist
           </a>
           <Link
             to="/growth-portal"
