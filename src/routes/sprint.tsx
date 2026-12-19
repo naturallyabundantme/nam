@@ -278,7 +278,7 @@ function Inside() {
     },
     {
       n: "06",
-      title: "Make it stick — and earn it back",
+      title: "Make it stick — earn it back",
       desc: "Prove the milestone and earn your full tuition back as credit toward what comes next. You leave with a skill that's yours for life, not another to-do list.",
     },
   ];
