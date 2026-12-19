@@ -453,7 +453,7 @@ function Review() {
               </span>
               <div>
                 <p className="text-sm font-semibold text-foreground">Reisha Terene</p>
-                <p className="text-xs text-muted-foreground">Sprint graduate</p>
+                <p className="text-xs text-muted-foreground">Coaching Client</p>
               </div>
             </div>
           </div>
