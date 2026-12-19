@@ -18,7 +18,7 @@ import { AuditQuiz } from "@/components/audit/audit-quiz";
 import { BrandLogo, BrandLogoBadge } from "@/components/brand-logo";
 
 const HERO_IMAGE =
-  "https://vibe.filesafe.space/1794181158723949434/assets/6a969a7c-bbae-48c7-bc42-559f1b325514.png";
+  "https://vibe.filesafe.space/1794181158723949434/attachments/d84be656-9388-49ec-9212-10728b143571.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -179,7 +179,7 @@ function Hero() {
           />
           <img
             src={HERO_IMAGE}
-            alt="Soft cherry blossom petals drifting through warm morning light"
+            alt="Naturally Abundant Me founders smiling together on a tropical beach at sunset"
             className="relative w-full rounded-3xl border border-border object-cover shadow-soft"
             loading="eager"
           />
