@@ -144,7 +144,7 @@ function Hero() {
             Free · 8 questions · 2 minutes
           </div>
           <h1 className="mt-5 text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl xl:text-6xl">
-            Which relationship is{" "}
+            Are your relationships{" "}
             <span className="bg-petal bg-clip-text text-transparent">holding you back?</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
