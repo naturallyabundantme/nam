@@ -66,7 +66,7 @@ const included = [
   },
   {
     icon: ShieldCheck,
-    title: "The earn-it-back guarantee",
+    title: "Earn-it-back guarantee",
     desc: "Do 100% of the work and you earn your full tuition back as credit toward what comes next.",
   },
 ];
@@ -371,7 +371,7 @@ function Guarantee() {
       <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-medium uppercase tracking-wide text-primary">
-            The earn-it-back guarantee
+            Earn-it-back guarantee
           </p>
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             What you commit to — and what you earn

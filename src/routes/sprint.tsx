@@ -208,7 +208,7 @@ function Offer() {
     {
       icon: ShieldCheck,
       tag: "Lever 02",
-      title: "The earn-it-back guarantee",
+      title: "Earn-it-back guarantee",
       desc: "Show up to every call, complete every worksheet, run the daily tracker — and hit your 6-week milestone — and you earn your full tuition back as credit toward what comes next. Do the work, win it back.",
     },
   ];
@@ -330,7 +330,7 @@ function Guarantee() {
           <div className="bg-petal px-6 py-10 text-primary-foreground sm:px-10 md:py-12">
             <div className="flex items-center gap-2 text-sm font-medium text-primary-foreground/80">
               <ShieldCheck className="h-4 w-4" />
-              The earn-it-back guarantee
+              Earn-it-back guarantee
             </div>
             <h2 className="mt-4 max-w-2xl font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
               Do the work, earn your tuition back
